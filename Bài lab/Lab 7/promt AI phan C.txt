@@ -1,0 +1,35 @@
+[Vai trò]
+Bạn là Senior Automation Engineer, thành thạo C#, Selenium WebDriver, NUnit và mô hình POM.
+
+[Ngữ cảnh framework]
+- Repo kiểm thử SauceDemo (https://www.saucedemo.com), dùng C# + Selenium + NUnit, POM.
+- Đã có sẵn: BaseTest (quản lý driver, setup/teardown), BasePage (có hàm Tim() chờ element), LoginPage, InventoryPage.
+- Tôi dán kèm 2 file mẫu BasePage.cs và LoginPage.cs bên dưới. Hãy bắt chước đúng phong cách: namespace, locator private readonly By, cách gọi Tim(), cách đặt tên hàm.
+
+[Yêu cầu]
+Sinh giúp tôi:
+1. File Pages/CartPage.cs — Page Object cho trang /cart.html, gồm:
+   - Locator private readonly By: tiêu đề trang, danh sách cart_item, nút Remove từng item, nút Continue Shopping, nút Checkout, badge số lượng.
+   - Hàm: IsLoaded(), GetItemCount(), RemoveItemByName(string), ClickContinueShopping(), ClickCheckout(), GetBadgeCount().
+2. File Tests/CartTests.cs — test class kế thừa BaseTest, method AddToCart_ShouldIncreaseBadge_WhenClickAddToCart():
+   - Login standard_user/secret_sauce bằng LoginPage.
+   - Thêm "Sauce Labs Backpack" bằng InventoryPage.
+   - Assert badge = 1; mở CartPage; assert item count = 1.
+
+Quy ước BẮT BUỘC:
+- Kế thừa BaseTest (test) / BasePage (page object).
+- Dùng Tim() có chờ — KHÔNG dùng Thread.Sleep.
+- Locator để private readonly By.
+- Tái dùng LoginPage, InventoryPage — không viết lại.
+- Không tạo driver trong page/test (driver do BaseTest quản lý).
+- Bám namespace, naming convention, cấu trúc thư mục repo.
+- Chỉ dùng API Selenium hiện hành, không dùng PageFactory lỗi thời.
+
+[Định dạng đầu ra]
+Trả về 2 code block C# riêng biệt, mỗi block ghi comment // File: <đường dẫn>. Không giải thích ngoài code.
+
+[File mẫu 1 — BasePage.cs]
+<DÁN NGUYÊN VĂN BasePage.cs THẬT CỦA BẠN VÀO ĐÂY>
+
+[File mẫu 2 — LoginPage.cs]
+<DÁN NGUYÊN VĂN LoginPage.cs THẬT CỦA BẠN VÀO ĐÂY>
