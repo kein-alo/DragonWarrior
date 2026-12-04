@@ -1,0 +1,27 @@
+using System.Collections.Concurrent;
+
+namespace ClbVo.Framework.Helpers;
+
+/// <summary>Dữ liệu thực tế của một ca, lấy từ NUnit và metadata gắn trên phương thức kiểm thử.</summary>
+public sealed class TestExecutionRecord
+{
+    public string MaDuyNhat { get; init; } = Guid.NewGuid().ToString("N");
+    public string TenCa { get; init; } = "";
+    public string TinhNang { get; init; } = "";
+    public string CacBuoc { get; init; } = "";
+    public string KetQuaMongDoi { get; init; } = "";
+    public string TrangThai { get; init; } = "";
+    public double ThoiLuongGiay { get; init; }
+    public string ThongBaoLoi { get; init; } = "";
+    public string DuongDanAnhTuongDoi { get; init; } = "";
+    public DateTime ThoiDiemKetThuc { get; init; } = DateTime.Now;
+}
+
+/// <summary>Kho lưu an toàn khi NUnit chạy song song; chỉ giữ kết quả trong lượt chạy hiện tại.</summary>
+public static class TestExecutionTracker
+{
+    private static readonly ConcurrentDictionary<string, TestExecutionRecord> CacKetQua = new();
+
+    public static void GhiNhan(TestExecutionRecord banGhi) => CacKetQua[banGhi.MaDuyNhat] = banGhi;
+    public static IReadOnlyCollection<TestExecutionRecord> LayBanSaoKetQua() => CacKetQua.Values.ToArray();
+}

@@ -1,0 +1,57 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\FPT Polytechnic\\SOF3091 - Ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{78870552-BD63-B8A2-44F5-50A0F75F9DFC}|SauceDemo.Framework\\SauceDemo.Framework.csproj|d:\\fpt polytechnic\\sof3091 - ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng ai\\dragonwarrior\\assignment\\asm_sof3091_final\\asm_sof3091_final\\saucedemo.framework\\helpers\\reportgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78870552-BD63-B8A2-44F5-50A0F75F9DFC}|SauceDemo.Framework\\SauceDemo.Framework.csproj|solutionrelative:saucedemo.framework\\helpers\\reportgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78870552-BD63-B8A2-44F5-50A0F75F9DFC}|SauceDemo.Framework\\SauceDemo.Framework.csproj|d:\\fpt polytechnic\\sof3091 - ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng ai\\dragonwarrior\\assignment\\asm_sof3091_final\\asm_sof3091_final\\saucedemo.framework\\config\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78870552-BD63-B8A2-44F5-50A0F75F9DFC}|SauceDemo.Framework\\SauceDemo.Framework.csproj|solutionrelative:saucedemo.framework\\config\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ReportGenerator.cs",
+              "DocumentMoniker": "D:\\FPT Polytechnic\\SOF3091 - Ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\Helpers\\ReportGenerator.cs",
+              "RelativeDocumentMoniker": "SauceDemo.Framework\\Helpers\\ReportGenerator.cs",
+              "ToolTip": "D:\\FPT Polytechnic\\SOF3091 - Ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\Helpers\\ReportGenerator.cs",
+              "RelativeToolTip": "SauceDemo.Framework\\Helpers\\ReportGenerator.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAgwE0AAAB1AQAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T03:15:02.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AppSettings.cs",
+              "DocumentMoniker": "D:\\FPT Polytechnic\\SOF3091 - Ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\Config\\AppSettings.cs",
+              "RelativeDocumentMoniker": "SauceDemo.Framework\\Config\\AppSettings.cs",
+              "ToolTip": "D:\\FPT Polytechnic\\SOF3091 - Ki\u1EC3m th\u1EED n\u00E2ng cao c\u00F9ng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\Config\\AppSettings.cs",
+              "RelativeToolTip": "SauceDemo.Framework\\Config\\AppSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T02:05:18.15Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
