@@ -13,5 +13,8 @@ public static class TestConfig
     public static string Url => Settings["Url"] ?? throw new InvalidOperationException("Thiếu SauceDemo:Url");
     public static string Browser => Settings["Browser"] ?? "Chrome";
     public static int TimeoutSeconds => int.TryParse(Settings["TimeoutSeconds"], out var value) ? value : 10;
-    public static bool Headless => bool.TryParse(Settings["Headless"], out var value) && value;
+    public static bool Headless =>
+     Environment.GetEnvironmentVariable("HEADLESS") is { Length: > 0 } env
+         ? env.Equals("true", StringComparison.OrdinalIgnoreCase)
+         : bool.TryParse(Settings["Headless"], out var value) && value;
 }

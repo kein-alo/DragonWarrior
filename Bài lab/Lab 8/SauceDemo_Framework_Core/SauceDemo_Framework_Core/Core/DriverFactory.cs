@@ -32,7 +32,12 @@ public static class DriverFactory
     {
         var options = new FirefoxOptions();
         if (TestConfig.Headless)
-            options.AddArgument("-headless");
+        {
+            options.AddArgument("--headless=new");
+            options.AddArgument("--no-sandbox");
+            options.AddArgument("--disable-dev-shm-usage");
+            options.AddArgument("--window-size=1920,1080");
+        }
         return new FirefoxDriver(options);
     }
 }
