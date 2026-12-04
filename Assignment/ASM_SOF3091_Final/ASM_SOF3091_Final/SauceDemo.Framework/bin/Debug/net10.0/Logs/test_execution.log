@@ -1,0 +1,228 @@
+2026-12-01 07:26:03.174 [T17] [START]  TC01_Normal_StandardUser
+2026-12-01 07:26:03.174 [T16] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:26:03.174 [T15] [START]  OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:26:03.174 [T18] [START]  Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:26:08.957 [T15] [PASSED] OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:26:09.826 [T17] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:26:11.331 [T17] [PASSED] TC01_Normal_StandardUser
+2026-12-01 07:26:11.740 [T17] [START]  TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:26:13.262 [T16] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:26:13.500 [T16] [START]  Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:26:14.276 [T17] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:26:15.023 [T18] [PASSED] Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:26:15.344 [T18] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:26:17.575 [T16] [PASSED] Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:26:18.686 [T18] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:26:18.867 [T18] [START]  Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:26:20.871 [T17] [PASSED] TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:26:21.098 [T17] [START]  TC03_Error_LockedOutUser
+2026-12-01 07:26:22.466 [T17] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:26:23.408 [T17] [PASSED] TC03_Error_LockedOutUser
+2026-12-01 07:26:23.547 [T17] [START]  TC04_Error_WrongPassword
+2026-12-01 07:26:25.010 [T17] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:26:25.881 [T17] [PASSED] TC04_Error_WrongPassword
+2026-12-01 07:26:26.019 [T17] [START]  TC05_Error_UnknownUser
+2026-12-01 07:26:26.758 [T18] [PASSED] Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:26:26.984 [T18] [START]  RemoveLastItem_BadgeDisappears
+2026-12-01 07:26:27.520 [T17] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:26:28.652 [T17] [PASSED] TC05_Error_UnknownUser
+2026-12-01 07:26:29.405 [T17] [START]  TC06_Boundary_EmptyUsername
+2026-12-01 07:26:30.952 [T17] Dữ liệu: user='', pass='***', kỳ vọng thành công=False
+2026-12-01 07:26:31.237 [T18] [PASSED] RemoveLastItem_BadgeDisappears
+2026-12-01 07:26:31.955 [T17] [PASSED] TC06_Boundary_EmptyUsername
+2026-12-01 07:26:32.186 [T17] [START]  TC07_Boundary_EmptyPassword
+2026-12-01 07:26:33.954 [T17] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False
+2026-12-01 07:26:35.083 [T17] [PASSED] TC07_Boundary_EmptyPassword
+2026-12-01 07:26:35.354 [T17] [START]  TC08_Boundary_BothEmpty
+2026-12-01 07:26:37.134 [T17] Dữ liệu: user='', pass='', kỳ vọng thành công=False
+2026-12-01 07:26:37.992 [T17] [PASSED] TC08_Boundary_BothEmpty
+2026-12-01 07:27:49.264 [T18] [START]  OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:27:49.264 [T17] [START]  TC01_Normal_StandardUser
+2026-12-01 07:27:49.264 [T16] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:27:49.264 [T15] [START]  Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:27:50.824 [T18] [PASSED] OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:27:51.632 [T17] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:27:53.095 [T17] [PASSED] TC01_Normal_StandardUser
+2026-12-01 07:27:53.370 [T17] [START]  TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:27:54.968 [T16] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:27:55.172 [T16] [START]  Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:27:56.018 [T17] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:27:56.416 [T15] [PASSED] Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:27:56.614 [T15] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:27:58.799 [T16] [PASSED] Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:28:00.057 [T15] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:28:00.191 [T15] [START]  Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:28:02.379 [T17] [PASSED] TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:28:02.575 [T17] [START]  TC03_Error_LockedOutUser
+2026-12-01 07:28:03.843 [T17] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:04.866 [T17] [PASSED] TC03_Error_LockedOutUser
+2026-12-01 07:28:05.015 [T17] [START]  TC04_Error_WrongPassword
+2026-12-01 07:28:06.258 [T17] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:07.256 [T17] [PASSED] TC04_Error_WrongPassword
+2026-12-01 07:28:07.407 [T17] [START]  TC05_Error_UnknownUser
+2026-12-01 07:28:07.905 [T15] [PASSED] Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:28:08.139 [T15] [START]  RemoveLastItem_BadgeDisappears
+2026-12-01 07:28:08.624 [T17] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:10.015 [T17] [PASSED] TC05_Error_UnknownUser
+2026-12-01 07:28:10.318 [T17] [START]  TC06_Boundary_EmptyUsername
+2026-12-01 07:28:11.806 [T17] Dữ liệu: user='', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:11.919 [T15] [PASSED] RemoveLastItem_BadgeDisappears
+2026-12-01 07:28:12.938 [T17] [PASSED] TC06_Boundary_EmptyUsername
+2026-12-01 07:28:13.178 [T17] [START]  TC07_Boundary_EmptyPassword
+2026-12-01 07:28:14.996 [T17] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False
+2026-12-01 07:28:16.307 [T17] [PASSED] TC07_Boundary_EmptyPassword
+2026-12-01 07:28:16.631 [T17] [START]  TC08_Boundary_BothEmpty
+2026-12-01 07:28:18.071 [T17] Dữ liệu: user='', pass='', kỳ vọng thành công=False
+2026-12-01 07:28:19.092 [T17] [PASSED] TC08_Boundary_BothEmpty
+2026-12-01 07:28:25.053 [T18] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:28:25.053 [T16] [START]  TC01_Normal_StandardUser
+2026-12-01 07:28:25.053 [T15] [START]  Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:28:25.053 [T17] [START]  OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:28:27.612 [T16] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:28:31.507 [T18] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:28:32.346 [T16] [PASSED] TC01_Normal_StandardUser
+2026-12-01 07:28:32.364 [T18] [START]  Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:28:33.248 [T17] [PASSED] OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:28:34.147 [T16] [START]  TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:28:34.232 [T15] [PASSED] Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:28:34.593 [T15] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:28:35.581 [T16] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:28:35.614 [T18] [PASSED] Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:28:38.206 [T15] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:28:38.381 [T15] [START]  Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:28:41.742 [T16] [PASSED] TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:28:41.879 [T16] [START]  TC03_Error_LockedOutUser
+2026-12-01 07:28:43.158 [T16] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:44.167 [T16] [PASSED] TC03_Error_LockedOutUser
+2026-12-01 07:28:44.309 [T16] [START]  TC04_Error_WrongPassword
+2026-12-01 07:28:45.662 [T16] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:45.925 [T15] [PASSED] Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:28:46.081 [T15] [START]  RemoveLastItem_BadgeDisappears
+2026-12-01 07:28:46.759 [T16] [PASSED] TC04_Error_WrongPassword
+2026-12-01 07:28:46.993 [T16] [START]  TC05_Error_UnknownUser
+2026-12-01 07:28:49.023 [T16] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:49.401 [T15] [PASSED] RemoveLastItem_BadgeDisappears
+2026-12-01 07:28:50.652 [T16] [PASSED] TC05_Error_UnknownUser
+2026-12-01 07:28:50.837 [T16] [START]  TC06_Boundary_EmptyUsername
+2026-12-01 07:28:52.537 [T16] Dữ liệu: user='', pass='***', kỳ vọng thành công=False
+2026-12-01 07:28:53.660 [T16] [PASSED] TC06_Boundary_EmptyUsername
+2026-12-01 07:28:53.795 [T16] [START]  TC07_Boundary_EmptyPassword
+2026-12-01 07:28:55.338 [T16] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False
+2026-12-01 07:28:56.659 [T16] [PASSED] TC07_Boundary_EmptyPassword
+2026-12-01 07:28:56.878 [T16] [START]  TC08_Boundary_BothEmpty
+2026-12-01 07:28:58.270 [T16] Dữ liệu: user='', pass='', kỳ vọng thành công=False
+2026-12-01 07:28:59.926 [T16] [PASSED] TC08_Boundary_BothEmpty
+2026-12-01 07:29:06.824 [T15] [START]  TC01_Normal_StandardUser
+2026-12-01 07:29:06.825 [T18] [START]  Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:29:06.825 [T16] [START]  OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:29:06.824 [T17] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:29:07.760 [T15] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:29:09.176 [T15] [PASSED] TC01_Normal_StandardUser
+2026-12-01 07:29:09.605 [T15] [START]  TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:29:11.027 [T18] [PASSED] Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:29:11.217 [T16] [PASSED] OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:29:11.222 [T18] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:29:13.455 [T15] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:29:13.936 [T17] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:29:14.152 [T17] [START]  Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:29:16.258 [T18] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:29:16.514 [T18] [START]  Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:29:17.362 [T17] [PASSED] Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:29:19.776 [T15] [PASSED] TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:29:19.938 [T15] [START]  TC03_Error_LockedOutUser
+2026-12-01 07:29:21.174 [T15] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:29:22.151 [T15] [PASSED] TC03_Error_LockedOutUser
+2026-12-01 07:29:22.298 [T15] [START]  TC04_Error_WrongPassword
+2026-12-01 07:29:23.521 [T15] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:29:24.113 [T18] [PASSED] Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:29:24.277 [T18] [START]  RemoveLastItem_BadgeDisappears
+2026-12-01 07:29:24.579 [T15] [PASSED] TC04_Error_WrongPassword
+2026-12-01 07:29:24.753 [T15] [START]  TC05_Error_UnknownUser
+2026-12-01 07:29:27.183 [T15] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:29:27.401 [T18] [PASSED] RemoveLastItem_BadgeDisappears
+2026-12-01 07:29:28.471 [T15] [PASSED] TC05_Error_UnknownUser
+2026-12-01 07:29:28.716 [T15] [START]  TC06_Boundary_EmptyUsername
+2026-12-01 07:29:30.250 [T15] Dữ liệu: user='', pass='***', kỳ vọng thành công=False
+2026-12-01 07:29:32.370 [T15] [PASSED] TC06_Boundary_EmptyUsername
+2026-12-01 07:29:32.584 [T15] [START]  TC07_Boundary_EmptyPassword
+2026-12-01 07:29:33.963 [T15] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False
+2026-12-01 07:29:34.938 [T15] [PASSED] TC07_Boundary_EmptyPassword
+2026-12-01 07:29:35.192 [T15] [START]  TC08_Boundary_BothEmpty
+2026-12-01 07:29:36.734 [T15] Dữ liệu: user='', pass='', kỳ vọng thành công=False
+2026-12-01 07:29:37.962 [T15] [PASSED] TC08_Boundary_BothEmpty
+2026-12-01 07:30:15.434 [T18] [START]  OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:30:15.434 [T16] [START]  TC01_Normal_StandardUser
+2026-12-01 07:30:15.434 [T17] [START]  Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:30:15.434 [T15] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:30:17.147 [T18] [PASSED] OpenSauceDemo_TitleIsSwagLabs
+2026-12-01 07:30:17.862 [T16] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:30:19.348 [T16] [PASSED] TC01_Normal_StandardUser
+2026-12-01 07:30:19.634 [T16] [START]  TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:30:21.079 [T17] [PASSED] Cart_ClickCheckout_WaitsForNextStep
+2026-12-01 07:30:21.333 [T17] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:30:22.126 [T16] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True
+2026-12-01 07:30:22.825 [T15] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-01 07:30:23.037 [T15] [START]  Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:30:25.159 [T17] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-01 07:30:25.440 [T17] [START]  Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:30:26.243 [T15] [PASSED] Login_ValidAccount_GoesToInventoryPage
+2026-12-01 07:30:28.323 [T16] [PASSED] TC02_Normal_PerformanceGlitchUser
+2026-12-01 07:30:28.460 [T16] [START]  TC03_Error_LockedOutUser
+2026-12-01 07:30:29.717 [T16] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:30:30.748 [T16] [PASSED] TC03_Error_LockedOutUser
+2026-12-01 07:30:30.892 [T16] [START]  TC04_Error_WrongPassword
+2026-12-01 07:30:32.137 [T16] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:30:33.118 [T17] [PASSED] Login_SlowUser_WaitsForSlowLoad
+2026-12-01 07:30:33.257 [T17] [START]  RemoveLastItem_BadgeDisappears
+2026-12-01 07:30:33.260 [T16] [PASSED] TC04_Error_WrongPassword
+2026-12-01 07:30:33.451 [T16] [START]  TC05_Error_UnknownUser
+2026-12-01 07:30:36.015 [T16] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False
+2026-12-01 07:30:36.228 [T17] [PASSED] RemoveLastItem_BadgeDisappears
+2026-12-01 07:30:37.398 [T16] [PASSED] TC05_Error_UnknownUser
+2026-12-01 07:30:37.659 [T16] [START]  TC06_Boundary_EmptyUsername
+2026-12-01 07:30:39.304 [T16] Dữ liệu: user='', pass='***', kỳ vọng thành công=False
+2026-12-01 07:30:40.598 [T16] [PASSED] TC06_Boundary_EmptyUsername
+2026-12-01 07:30:40.859 [T16] [START]  TC07_Boundary_EmptyPassword
+2026-12-01 07:30:42.505 [T16] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False
+2026-12-01 07:30:44.124 [T16] [PASSED] TC07_Boundary_EmptyPassword
+2026-12-01 07:30:44.355 [T16] [START]  TC08_Boundary_BothEmpty
+2026-12-01 07:30:45.973 [T16] Dữ liệu: user='', pass='', kỳ vọng thành công=False
+2026-12-01 07:30:47.472 [T16] [PASSED] TC08_Boundary_BothEmpty
+2026-12-04 08:58:59.669 [T18] [START]  TC01_Normal_StandardUser
+2026-12-04 08:58:59.669 [T16] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-04 08:58:59.669 [T15] [START]  Cart_ClickCheckout_WaitsForNextStep
+2026-12-04 08:58:59.669 [T17] [START]  OpenSauceDemo_TitleIsSwagLabs
+2026-12-04 08:59:09.965 [T18] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True
+2026-12-04 08:59:11.878 [T18] [PASSED] TC01_Normal_StandardUser
+2026-12-04 08:59:13.844 [T18] [START]  TC02_Normal_PerformanceGlitchUser
+2026-12-04 08:59:14.806 [T16] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts
+2026-12-04 08:59:15.062 [T16] [START]  Login_ValidAccount_GoesToInventoryPage
+2026-12-04 08:59:17.095 [T17] [PASSED] OpenSauceDemo_TitleIsSwagLabs
+2026-12-04 08:59:18.737 [T18] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True
+2026-12-04 08:59:20.332 [T15] [PASSED] Cart_ClickCheckout_WaitsForNextStep
+2026-12-04 08:59:20.797 [T15] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-04 08:59:23.843 [T16] [PASSED] Login_ValidAccount_GoesToInventoryPage
+2026-12-04 08:59:24.560 [T15] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed
+2026-12-04 08:59:24.839 [T15] [START]  Login_SlowUser_WaitsForSlowLoad
+2026-12-04 08:59:25.842 [T18] [PASSED] TC02_Normal_PerformanceGlitchUser
+2026-12-04 08:59:26.456 [T18] [START]  TC03_Error_LockedOutUser
+2026-12-04 08:59:27.892 [T18] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False
+2026-12-04 08:59:28.936 [T18] [PASSED] TC03_Error_LockedOutUser
+2026-12-04 08:59:29.094 [T18] [START]  TC04_Error_WrongPassword
+2026-12-04 08:59:30.659 [T18] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False
+2026-12-04 08:59:31.876 [T18] [PASSED] TC04_Error_WrongPassword
+2026-12-04 08:59:32.069 [T18] [START]  TC05_Error_UnknownUser
+2026-12-04 08:59:32.721 [T15] [PASSED] Login_SlowUser_WaitsForSlowLoad
+2026-12-04 08:59:32.915 [T15] [START]  RemoveLastItem_BadgeDisappears
+2026-12-04 08:59:33.589 [T18] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False
+2026-12-04 08:59:35.314 [T18] [PASSED] TC05_Error_UnknownUser
+2026-12-04 08:59:35.613 [T18] [START]  TC06_Boundary_EmptyUsername
+2026-12-04 08:59:36.641 [T15] [PASSED] RemoveLastItem_BadgeDisappears
+2026-12-04 08:59:37.188 [T18] Dữ liệu: user='', pass='***', kỳ vọng thành công=False
+2026-12-04 08:59:38.394 [T18] [PASSED] TC06_Boundary_EmptyUsername
+2026-12-04 08:59:38.660 [T18] [START]  TC07_Boundary_EmptyPassword
+2026-12-04 08:59:40.258 [T18] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False
+2026-12-04 08:59:41.515 [T18] [PASSED] TC07_Boundary_EmptyPassword
+2026-12-04 08:59:41.736 [T18] [START]  TC08_Boundary_BothEmpty
+2026-12-04 08:59:43.462 [T18] Dữ liệu: user='', pass='', kỳ vọng thành công=False
+2026-12-04 08:59:44.512 [T18] [PASSED] TC08_Boundary_BothEmpty

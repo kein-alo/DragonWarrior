@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="42b18013-0464-425e-a072-2c64cea49502" name="Admin@KIEN 2026-12-01 07:29:09" runUser="KIEN\Admin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T07:29:09.6699622+07:00" queuing="2026-12-01T07:29:09.6699632+07:00" start="2026-12-01T07:29:05.7370979+07:00" finish="2026-12-01T07:29:38.3731691+07:00" />
+  <TestSettings name="default" id="e7a3268c-b300-4563-94ee-5469a21ee952">
+    <Deployment runDeploymentRoot="Admin_KIEN_2026-12-01_07_29_09" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="88708452-0815-47a7-9e2d-3f4307b75bf4" testId="7da2a28b-b7f8-8514-70fc-7f7ff91aa5b1" testName="Cart_ClickCheckout_WaitsForNextStep" computerName="KIEN" duration="00:00:04.4019370" startTime="2026-12-01T07:29:06.8191983+07:00" endTime="2026-12-01T07:29:11.2211344+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88708452-0815-47a7-9e2d-3f4307b75bf4" />
+    <UnitTestResult executionId="4af47f31-c361-42fd-a12d-cf146d5cf1c3" testId="d847979e-24fc-912e-109c-abd94d2d76bb" testName="OpenSauceDemo_TitleIsSwagLabs" computerName="KIEN" duration="00:00:04.5256970" startTime="2026-12-01T07:29:06.8191978+07:00" endTime="2026-12-01T07:29:11.3448933+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4af47f31-c361-42fd-a12d-cf146d5cf1c3" />
+    <UnitTestResult executionId="38645598-3c8d-469e-8b89-deb42b222794" testId="e79009c4-ea05-02eb-b2de-6143dd8fc125" testName="RemoveLastItem_BadgeDisappears" computerName="KIEN" duration="00:00:03.3314020" startTime="2026-12-01T07:29:24.2772916+07:00" endTime="2026-12-01T07:29:27.6086920+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="38645598-3c8d-469e-8b89-deb42b222794" />
+    <UnitTestResult executionId="9d4b27f1-49e7-41e0-b5e3-75193f41451f" testId="36767ed3-fb86-d878-09bc-6c042c2da879" testName="TC04_Error_WrongPassword" computerName="KIEN" duration="00:00:02.4545170" startTime="2026-12-01T07:29:22.2984619+07:00" endTime="2026-12-01T07:29:24.7529770+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d4b27f1-49e7-41e0-b5e3-75193f41451f" />
+    <UnitTestResult executionId="6c3ebf63-f755-45b8-8311-13a302d8f359" testId="4c8bfab3-9ca7-d4b3-d231-4d5265a742e9" testName="TC07_Boundary_EmptyPassword" computerName="KIEN" duration="00:00:02.6079770" startTime="2026-12-01T07:29:32.5839536+07:00" endTime="2026-12-01T07:29:35.1919138+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c3ebf63-f755-45b8-8311-13a302d8f359" />
+    <UnitTestResult executionId="feb74ddb-3411-4cb0-9f52-527605d19f5d" testId="8225bc18-9e20-0db4-a7fd-d40c73b68041" testName="Login_ValidAccount_GoesToInventoryPage" computerName="KIEN" duration="00:00:03.5334850" startTime="2026-12-01T07:29:14.1515497+07:00" endTime="2026-12-01T07:29:17.6850341+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="feb74ddb-3411-4cb0-9f52-527605d19f5d" />
+    <UnitTestResult executionId="c5eb1225-6c2f-4534-bb10-130db8e0500c" testId="05218bf8-3804-5d67-d49a-6ad2d8b80391" testName="AddProductsToCart_ThenOpenCart_ShowsCorrectProducts" computerName="KIEN" duration="00:00:07.3321030" startTime="2026-12-01T07:29:06.8191978+07:00" endTime="2026-12-01T07:29:14.1512997+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5eb1225-6c2f-4534-bb10-130db8e0500c" />
+    <UnitTestResult executionId="7bc3d589-7de7-4256-8cbd-dad8b8196a70" testId="9d8204fb-ff4b-b20b-04be-e99d8154fef7" testName="DeliberatelyFailing_TakesScreenshot" computerName="KIEN" duration="00:00:00.0087580" startTime="2026-12-01T07:29:11.3476013+07:00" endTime="2026-12-01T07:29:11.3563585+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bc3d589-7de7-4256-8cbd-dad8b8196a70">
+      <Output>
+        <StdOut>OneTimeSetUp: Cố tình rớt để minh hoạ chụp ảnh màn hình (Y6)</StdOut>
+        <ErrorInfo>
+          <Message>OneTimeSetUp: Cố tình rớt để minh hoạ chụp ảnh màn hình (Y6)</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1bcc86ec-43c5-4fa2-aff7-10898cc372f4" testId="3a7d59c4-6396-6aed-2ec2-22923564aef6" testName="TC03_Error_LockedOutUser" computerName="KIEN" duration="00:00:02.3595550" startTime="2026-12-01T07:29:19.9388495+07:00" endTime="2026-12-01T07:29:22.2984037+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1bcc86ec-43c5-4fa2-aff7-10898cc372f4" />
+    <UnitTestResult executionId="8385dfe0-1253-4991-bcd2-6912737a4282" testId="67a6a2de-5eda-efcf-0f63-a1e4394438eb" testName="Login_SlowUser_WaitsForSlowLoad" computerName="KIEN" duration="00:00:07.7623140" startTime="2026-12-01T07:29:16.5149340+07:00" endTime="2026-12-01T07:29:24.2772474+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8385dfe0-1253-4991-bcd2-6912737a4282" />
+    <UnitTestResult executionId="c99c5027-929b-4d92-b618-e65cd9d14019" testId="acce39e4-15cf-9762-312e-aa48ae156767" testName="TC08_Boundary_BothEmpty" computerName="KIEN" duration="00:00:02.9818580" startTime="2026-12-01T07:29:35.1920315+07:00" endTime="2026-12-01T07:29:38.1738874+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c99c5027-929b-4d92-b618-e65cd9d14019" />
+    <UnitTestResult executionId="4447d16a-90b0-4435-87bb-3fab68d129fb" testId="c4a3f724-0cfd-94da-cbe1-d7ad0a6488df" testName="TC06_Boundary_EmptyUsername" computerName="KIEN" duration="00:00:03.8676620" startTime="2026-12-01T07:29:28.7162224+07:00" endTime="2026-12-01T07:29:32.5838822+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4447d16a-90b0-4435-87bb-3fab68d129fb" />
+    <UnitTestResult executionId="4d4cbd9a-2d04-4d09-859b-61d73e7e764a" testId="71d04df4-e0f5-2316-3105-07481e3b9481" testName="TC05_Error_UnknownUser" computerName="KIEN" duration="00:00:03.9630950" startTime="2026-12-01T07:29:24.7530595+07:00" endTime="2026-12-01T07:29:28.7161281+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d4cbd9a-2d04-4d09-859b-61d73e7e764a" />
+    <UnitTestResult executionId="697b53d3-a504-45c3-a880-a0d3cfab6a11" testId="2dceeab3-2548-5a55-95c0-326fa0a1a2f6" testName="TC02_Normal_PerformanceGlitchUser" computerName="KIEN" duration="00:00:10.3335090" startTime="2026-12-01T07:29:09.6052850+07:00" endTime="2026-12-01T07:29:19.9387927+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="697b53d3-a504-45c3-a880-a0d3cfab6a11" />
+    <UnitTestResult executionId="2dc24ada-11a4-4a0e-997a-eb3b21ba4610" testId="65d1861c-1334-3963-7bc2-638a33eaeb60" testName="Login_LockedOutUser_ShowsErrorThenCanBeDismissed" computerName="KIEN" duration="00:00:05.2934260" startTime="2026-12-01T07:29:11.2213700+07:00" endTime="2026-12-01T07:29:16.5147953+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2dc24ada-11a4-4a0e-997a-eb3b21ba4610" />
+    <UnitTestResult executionId="6b0ed046-fb69-46bb-b38e-55de285b8e0c" testId="96dffe23-a2e6-c335-d44a-39cc4b5ea85e" testName="TC01_Normal_StandardUser" computerName="KIEN" duration="00:00:02.7829030" startTime="2026-12-01T07:29:06.8193498+07:00" endTime="2026-12-01T07:29:09.6019820+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6b0ed046-fb69-46bb-b38e-55de285b8e0c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TC08_Boundary_BothEmpty" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="acce39e4-15cf-9762-312e-aa48ae156767">
+      <Execution id="c99c5027-929b-4d92-b618-e65cd9d14019" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC08_Boundary_BothEmpty" />
+    </UnitTest>
+    <UnitTest name="DeliberatelyFailing_TakesScreenshot" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="9d8204fb-ff4b-b20b-04be-e99d8154fef7">
+      <Execution id="7bc3d589-7de7-4256-8cbd-dad8b8196a70" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y6_FailureScreenshotDemo" name="DeliberatelyFailing_TakesScreenshot" />
+    </UnitTest>
+    <UnitTest name="TC03_Error_LockedOutUser" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="3a7d59c4-6396-6aed-2ec2-22923564aef6">
+      <Execution id="1bcc86ec-43c5-4fa2-aff7-10898cc372f4" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC03_Error_LockedOutUser" />
+    </UnitTest>
+    <UnitTest name="Login_ValidAccount_GoesToInventoryPage" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="8225bc18-9e20-0db4-a7fd-d40c73b68041">
+      <Execution id="feb74ddb-3411-4cb0-9f52-527605d19f5d" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y2_ShoppingFlowTests" name="Login_ValidAccount_GoesToInventoryPage" />
+    </UnitTest>
+    <UnitTest name="TC04_Error_WrongPassword" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="36767ed3-fb86-d878-09bc-6c042c2da879">
+      <Execution id="9d4b27f1-49e7-41e0-b5e3-75193f41451f" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC04_Error_WrongPassword" />
+    </UnitTest>
+    <UnitTest name="TC01_Normal_StandardUser" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="96dffe23-a2e6-c335-d44a-39cc4b5ea85e">
+      <Execution id="6b0ed046-fb69-46bb-b38e-55de285b8e0c" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC01_Normal_StandardUser" />
+    </UnitTest>
+    <UnitTest name="Login_SlowUser_WaitsForSlowLoad" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="67a6a2de-5eda-efcf-0f63-a1e4394438eb">
+      <Execution id="8385dfe0-1253-4991-bcd2-6912737a4282" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y3_ExplicitWaitTests" name="Login_SlowUser_WaitsForSlowLoad" />
+    </UnitTest>
+    <UnitTest name="TC02_Normal_PerformanceGlitchUser" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="2dceeab3-2548-5a55-95c0-326fa0a1a2f6">
+      <Execution id="697b53d3-a504-45c3-a880-a0d3cfab6a11" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC02_Normal_PerformanceGlitchUser" />
+    </UnitTest>
+    <UnitTest name="AddProductsToCart_ThenOpenCart_ShowsCorrectProducts" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="05218bf8-3804-5d67-d49a-6ad2d8b80391">
+      <Execution id="c5eb1225-6c2f-4534-bb10-130db8e0500c" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y2_ShoppingFlowTests" name="AddProductsToCart_ThenOpenCart_ShowsCorrectProducts" />
+    </UnitTest>
+    <UnitTest name="Login_LockedOutUser_ShowsErrorThenCanBeDismissed" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="65d1861c-1334-3963-7bc2-638a33eaeb60">
+      <Execution id="2dc24ada-11a4-4a0e-997a-eb3b21ba4610" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y3_ExplicitWaitTests" name="Login_LockedOutUser_ShowsErrorThenCanBeDismissed" />
+    </UnitTest>
+    <UnitTest name="TC07_Boundary_EmptyPassword" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="4c8bfab3-9ca7-d4b3-d231-4d5265a742e9">
+      <Execution id="6c3ebf63-f755-45b8-8311-13a302d8f359" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC07_Boundary_EmptyPassword" />
+    </UnitTest>
+    <UnitTest name="TC06_Boundary_EmptyUsername" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="c4a3f724-0cfd-94da-cbe1-d7ad0a6488df">
+      <Execution id="4447d16a-90b0-4435-87bb-3fab68d129fb" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC06_Boundary_EmptyUsername" />
+    </UnitTest>
+    <UnitTest name="TC05_Error_UnknownUser" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="71d04df4-e0f5-2316-3105-07481e3b9481">
+      <Execution id="4d4cbd9a-2d04-4d09-859b-61d73e7e764a" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y5_LoginDataDrivenTests" name="TC05_Error_UnknownUser" />
+    </UnitTest>
+    <UnitTest name="Cart_ClickCheckout_WaitsForNextStep" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="7da2a28b-b7f8-8514-70fc-7f7ff91aa5b1">
+      <Execution id="88708452-0815-47a7-9e2d-3f4307b75bf4" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y3_ExplicitWaitTests" name="Cart_ClickCheckout_WaitsForNextStep" />
+    </UnitTest>
+    <UnitTest name="RemoveLastItem_BadgeDisappears" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="e79009c4-ea05-02eb-b2de-6143dd8fc125">
+      <Execution id="38645598-3c8d-469e-8b89-deb42b222794" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y3_ExplicitWaitTests" name="RemoveLastItem_BadgeDisappears" />
+    </UnitTest>
+    <UnitTest name="OpenSauceDemo_TitleIsSwagLabs" storage="d:\fpt polytechnic\sof3091 - kiểm thử nâng cao cùng ai\dragonwarrior\assignment\asm_sof3091_final\asm_sof3091_final\saucedemo.framework\bin\debug\net10.0\saucedemo.framework.dll" id="d847979e-24fc-912e-109c-abd94d2d76bb">
+      <Execution id="4af47f31-c361-42fd-a12d-cf146d5cf1c3" />
+      <TestMethod codeBase="D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Framework.Tests.Y1_FirstTest" name="OpenSauceDemo_TitleIsSwagLabs" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="7da2a28b-b7f8-8514-70fc-7f7ff91aa5b1" executionId="88708452-0815-47a7-9e2d-3f4307b75bf4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d847979e-24fc-912e-109c-abd94d2d76bb" executionId="4af47f31-c361-42fd-a12d-cf146d5cf1c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e79009c4-ea05-02eb-b2de-6143dd8fc125" executionId="38645598-3c8d-469e-8b89-deb42b222794" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36767ed3-fb86-d878-09bc-6c042c2da879" executionId="9d4b27f1-49e7-41e0-b5e3-75193f41451f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c8bfab3-9ca7-d4b3-d231-4d5265a742e9" executionId="6c3ebf63-f755-45b8-8311-13a302d8f359" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8225bc18-9e20-0db4-a7fd-d40c73b68041" executionId="feb74ddb-3411-4cb0-9f52-527605d19f5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05218bf8-3804-5d67-d49a-6ad2d8b80391" executionId="c5eb1225-6c2f-4534-bb10-130db8e0500c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d8204fb-ff4b-b20b-04be-e99d8154fef7" executionId="7bc3d589-7de7-4256-8cbd-dad8b8196a70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a7d59c4-6396-6aed-2ec2-22923564aef6" executionId="1bcc86ec-43c5-4fa2-aff7-10898cc372f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67a6a2de-5eda-efcf-0f63-a1e4394438eb" executionId="8385dfe0-1253-4991-bcd2-6912737a4282" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="acce39e4-15cf-9762-312e-aa48ae156767" executionId="c99c5027-929b-4d92-b618-e65cd9d14019" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4a3f724-0cfd-94da-cbe1-d7ad0a6488df" executionId="4447d16a-90b0-4435-87bb-3fab68d129fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="71d04df4-e0f5-2316-3105-07481e3b9481" executionId="4d4cbd9a-2d04-4d09-859b-61d73e7e764a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2dceeab3-2548-5a55-95c0-326fa0a1a2f6" executionId="697b53d3-a504-45c3-a880-a0d3cfab6a11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65d1861c-1334-3963-7bc2-638a33eaeb60" executionId="2dc24ada-11a4-4a0e-997a-eb3b21ba4610" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="96dffe23-a2e6-c335-d44a-39cc4b5ea85e" executionId="6b0ed046-fb69-46bb-b38e-55de285b8e0c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="16" executed="15" passed="15" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 5.0.0.0: Test execution started&#xD;
+Running all tests in D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SauceDemo.Framework.dll&#xD;
+   NUnit3TestExecutor discovered 15 of 16 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+2026-12-01 07:29:06.824 [T15] [START]  TC01_Normal_StandardUser&#xD;
+2026-12-01 07:29:06.825 [T18] [START]  Cart_ClickCheckout_WaitsForNextStep&#xD;
+2026-12-01 07:29:06.824 [T17] [START]  AddProductsToCart_ThenOpenCart_ShowsCorrectProducts&#xD;
+2026-12-01 07:29:06.825 [T16] [START]  OpenSauceDemo_TitleIsSwagLabs&#xD;
+2026-12-01 07:29:07.760 [T15] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=True&#xD;
+2026-12-01 07:29:09.176 [T15] [PASSED] TC01_Normal_StandardUser&#xD;
+2026-12-01 07:29:09.605 [T15] [START]  TC02_Normal_PerformanceGlitchUser&#xD;
+2026-12-01 07:29:11.027 [T18] [PASSED] Cart_ClickCheckout_WaitsForNextStep&#xD;
+2026-12-01 07:29:11.217 [T16] [PASSED] OpenSauceDemo_TitleIsSwagLabs&#xD;
+2026-12-01 07:29:11.222 [T18] [START]  Login_LockedOutUser_ShowsErrorThenCanBeDismissed&#xD;
+DeliberatelyFailing_TakesScreenshot: OneTimeSetUp: Cố tình rớt để minh hoạ chụp ảnh màn hình (Y6)&#xD;
+2026-12-01 07:29:13.455 [T15] Dữ liệu: user='performance_glitch_user', pass='***', kỳ vọng thành công=True&#xD;
+2026-12-01 07:29:13.936 [T17] [PASSED] AddProductsToCart_ThenOpenCart_ShowsCorrectProducts&#xD;
+2026-12-01 07:29:14.152 [T17] [START]  Login_ValidAccount_GoesToInventoryPage&#xD;
+2026-12-01 07:29:16.258 [T18] [PASSED] Login_LockedOutUser_ShowsErrorThenCanBeDismissed&#xD;
+2026-12-01 07:29:16.514 [T18] [START]  Login_SlowUser_WaitsForSlowLoad&#xD;
+2026-12-01 07:29:17.362 [T17] [PASSED] Login_ValidAccount_GoesToInventoryPage&#xD;
+2026-12-01 07:29:19.776 [T15] [PASSED] TC02_Normal_PerformanceGlitchUser&#xD;
+2026-12-01 07:29:19.938 [T15] [START]  TC03_Error_LockedOutUser&#xD;
+2026-12-01 07:29:21.174 [T15] Dữ liệu: user='locked_out_user', pass='***', kỳ vọng thành công=False&#xD;
+2026-12-01 07:29:22.151 [T15] [PASSED] TC03_Error_LockedOutUser&#xD;
+2026-12-01 07:29:22.298 [T15] [START]  TC04_Error_WrongPassword&#xD;
+2026-12-01 07:29:23.521 [T15] Dữ liệu: user='standard_user', pass='***', kỳ vọng thành công=False&#xD;
+2026-12-01 07:29:24.113 [T18] [PASSED] Login_SlowUser_WaitsForSlowLoad&#xD;
+2026-12-01 07:29:24.277 [T18] [START]  RemoveLastItem_BadgeDisappears&#xD;
+2026-12-01 07:29:24.579 [T15] [PASSED] TC04_Error_WrongPassword&#xD;
+2026-12-01 07:29:24.753 [T15] [START]  TC05_Error_UnknownUser&#xD;
+2026-12-01 07:29:27.183 [T15] Dữ liệu: user='no_such_user', pass='***', kỳ vọng thành công=False&#xD;
+2026-12-01 07:29:27.401 [T18] [PASSED] RemoveLastItem_BadgeDisappears&#xD;
+2026-12-01 07:29:28.471 [T15] [PASSED] TC05_Error_UnknownUser&#xD;
+2026-12-01 07:29:28.716 [T15] [START]  TC06_Boundary_EmptyUsername&#xD;
+2026-12-01 07:29:30.250 [T15] Dữ liệu: user='', pass='***', kỳ vọng thành công=False&#xD;
+2026-12-01 07:29:32.370 [T15] [PASSED] TC06_Boundary_EmptyUsername&#xD;
+2026-12-01 07:29:32.584 [T15] [START]  TC07_Boundary_EmptyPassword&#xD;
+2026-12-01 07:29:33.963 [T15] Dữ liệu: user='standard_user', pass='', kỳ vọng thành công=False&#xD;
+2026-12-01 07:29:34.938 [T15] [PASSED] TC07_Boundary_EmptyPassword&#xD;
+2026-12-01 07:29:35.192 [T15] [START]  TC08_Boundary_BothEmpty&#xD;
+2026-12-01 07:29:36.734 [T15] Dữ liệu: user='', pass='', kỳ vọng thành công=False&#xD;
+2026-12-01 07:29:37.962 [T15] [PASSED] TC08_Boundary_BothEmpty&#xD;
+NUnit Adapter 5.0.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
