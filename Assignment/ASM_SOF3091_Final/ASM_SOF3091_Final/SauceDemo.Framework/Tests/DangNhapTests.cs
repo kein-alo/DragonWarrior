@@ -1,5 +1,6 @@
 using System.Text.Json;
 using ClbVo.Framework.Base;
+using ClbVo.Framework.Config;
 using ClbVo.Framework.Helpers;
 
 namespace ClbVo.Framework.Tests;
@@ -28,11 +29,6 @@ public class DangNhapTests : BaseTest
         {
             var emailDangNhap = Resolve(caDangNhap.Email);
             var matKhauDangNhap = Resolve(caDangNhap.Password);
-            if (caDangNhap.Category == "DangNhapHopLe" && (string.IsNullOrWhiteSpace(emailDangNhap) || string.IsNullOrWhiteSpace(matKhauDangNhap)))
-            {
-                yield return new TestCaseData(caDangNhap, emailDangNhap, matKhauDangNhap).SetName(caDangNhap.CaseName).Ignore("Cần đặt các biến môi trường tài khoản tương ứng.");
-                continue;
-            }
             yield return new TestCaseData(caDangNhap, emailDangNhap, matKhauDangNhap).SetName(caDangNhap.CaseName).SetCategory(caDangNhap.Category);
         }
     }
@@ -46,6 +42,13 @@ public class DangNhapTests : BaseTest
         if (caDangNhap.CaseName == "DN07_EmailKhongHopLe")
         {
             Assert.That(Login.IsInputHopLe("Email"), Is.False);
+            Assert.That(Login.CurrentPath, Does.Contain("/account/login"), "Email sai định dạng phải bị chặn tại form.");
+            return;
+        }
+        if (caDangNhap.CaseName == "DN05_ThieuMatKhau" || caDangNhap.CaseName == "DN06_ThieuEmail")
+        {
+            Assert.That(Login.CurrentPath, Does.Contain("/account/login"));
+            Assert.That(Login.GetFeedbackText(), Does.Contain(caDangNhap.ExpectedError));
             return;
         }
         if (string.IsNullOrEmpty(caDangNhap.ExpectedPath))
@@ -75,7 +78,7 @@ public class DangNhapTests : BaseTest
     private static string Resolve(string giaTri)
     {
         if (giaTri.Length > 3 && giaTri.StartsWith("${") && giaTri.EndsWith("}"))
-            return Environment.GetEnvironmentVariable(giaTri[2..^1]) ?? "";
+            return ConfigReader.LayBienMoiTruong(giaTri[2..^1]) ?? "";
         return giaTri;
     }
 }

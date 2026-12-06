@@ -6,6 +6,9 @@ namespace ClbVo.Framework;
 [SetUpFixture]
 public sealed class TestRunSetup
 {
+    [OneTimeSetUp]
+    public void BatDauLuotKiemThuMoi() => TestExecutionTracker.BatDauLuotMoi();
+
     [OneTimeTearDown]
     public void GenerateReportsAfterAllTests() => ReportGenerator.Generate();
 }

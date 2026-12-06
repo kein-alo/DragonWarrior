@@ -21,6 +21,14 @@ public sealed class TestExecutionRecord
 public static class TestExecutionTracker
 {
     private static readonly ConcurrentDictionary<string, TestExecutionRecord> CacKetQua = new();
+    public static DateTime ThoiDiemBatDau { get; private set; } = DateTime.Now;
+
+    // Xóa dữ liệu lượt trước để Visual Studio chạy lại trong cùng testhost vẫn chỉ ghi kết quả mới.
+    public static void BatDauLuotMoi()
+    {
+        CacKetQua.Clear();
+        ThoiDiemBatDau = DateTime.Now;
+    }
 
     public static void GhiNhan(TestExecutionRecord banGhi) => CacKetQua[banGhi.MaDuyNhat] = banGhi;
     public static IReadOnlyCollection<TestExecutionRecord> LayBanSaoKetQua() => CacKetQua.Values.ToArray();

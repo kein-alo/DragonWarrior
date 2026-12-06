@@ -38,7 +38,7 @@ public class DangKyTests : BaseTest
         _trangDangKy.SetPhone("0912345678");
         _trangDangKy.AnswerCaptchaAndSubmit();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"));
-        Assert.That(_trangDangKy.IsInputHopLe("FullName"), Is.False);
+        Assert.That(_trangDangKy.GetFeedbackText(), Does.Contain("họ tên").IgnoreCase);
     }
 
     [Test]
@@ -65,7 +65,8 @@ public class DangKyTests : BaseTest
         _trangDangKy.SetAge("4");
         _trangDangKy.AnswerCaptchaAndSubmit();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"));
-        Assert.That(_trangDangKy.IsInputHopLe("Age"), Is.False);
+        Assert.That(_trangDangKy.IsInputHopLe("Age"), Is.False, "Trường tuổi ngoài min=5 phải bị HTML constraint validation chặn.");
+        Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"), "Dữ liệu ngoài giới hạn không được gửi lên server.");
     }
 
     [Test]
@@ -79,24 +80,21 @@ public class DangKyTests : BaseTest
         _trangDangKy.SetEmail("email-sai");
         _trangDangKy.AnswerCaptchaAndSubmit();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"));
-        Assert.That(_trangDangKy.IsInputHopLe("Email"), Is.False);
+        Assert.That(_trangDangKy.IsInputHopLe("Email"), Is.False, "Trình duyệt phải chặn email không đúng cú pháp.");
     }
 
     [Test]
     [Category("DangKy")]
     [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Mở form; điền dữ liệu và không nhập đáp án CAPTCHA; gửi", Expected = "Không gửi biểu mẫu khi CAPTCHA bắt buộc còn trống")]
-    public void DangKyTapThu_SaiCaptcha_BaoLoi()
+    public void DangKyTapThu_CaptchaSai_BaoLoiMayChu()
     {
         _trangDangKy.Open();
         _trangDangKy.SetName("Ca kiểm thử CAPTCHA");
         _trangDangKy.SetPhone("0912345678");
-        var bieuThucCaptcha = _trangDangKy.GetCaptchaExpression();
         _trangDangKy.SetAge("25");
-        // Không gửi đáp án để kiểm tra validation của trường CAPTCHA bắt buộc.
-        _trangDangKy.WaitForSubmissionWindow();
-        _trangDangKy.Submit();
-        Assert.That(bieuThucCaptcha, Is.Not.Empty);
+        // Gửi đáp án hợp lệ về kiểu dữ liệu nhưng sai phép tính để xác nhận kiểm tra CAPTCHA trên server.
+        _trangDangKy.SubmitWithWrongCaptcha();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"));
-        Assert.That(_trangDangKy.IsInputHopLe("captchaAnswer"), Is.False);
+        Assert.That(_trangDangKy.GetFeedbackText(), Does.Contain("CAPTCHA").IgnoreCase.Or.Contain("phép tính").IgnoreCase);
     }
 }

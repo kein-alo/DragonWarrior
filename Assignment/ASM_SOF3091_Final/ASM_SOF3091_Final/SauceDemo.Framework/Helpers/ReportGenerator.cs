@@ -27,6 +27,8 @@ public static class ReportGenerator
                 ThuXuatBaoCao("HTML", Path.Combine(ThuMucBaoCao, tenBaoCao + ".html"), duongDan => WriteHtml(danhSachKetQua, nhomBaoCao.Key, duongDan));
                 ThuXuatBaoCao("Excel", Path.Combine(ThuMucBaoCao, tenBaoCao + ".xlsx"), duongDan => WriteExcel(danhSachKetQua, nhomBaoCao.Key, duongDan));
             }
+            try { LatestRunLogGenerator.Generate(); }
+            catch (Exception loiLog) { TestContext.Progress.WriteLine($"Ghi log lượt chạy thất bại: {loiLog.Message}"); }
             TestContext.Progress.WriteLine($"Báo cáo đã xử lý xong tại: {ThuMucBaoCao}");
         }
         catch (Exception loi)
