@@ -27,7 +27,12 @@ public class RegistrationPage : BasePage
     public void SetPhone(string soDienThoai) => SetValue(_phone, soDienThoai);
     public void SetEmail(string emailLienHe) => SetValue(_email, emailLienHe);
     public void SetAge(string doTuoi) => SetValue(_age, doTuoi);
-    public void Submit() => Click(_submit);
+    public void Submit()
+    {
+        // Gửi form theo cơ chế HTML chuẩn sau khi cuộn tới form; không phụ thuộc thanh nổi che nút.
+        var nutGui = WaitVisible(_submit);
+        ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].form.requestSubmit(arguments[0]);", nutGui);
+    }
     public string GetCaptchaExpression() => GetText(_captchaExpression);
     public void WaitForSubmissionWindow() => new OpenQA.Selenium.Support.UI.WebDriverWait(Driver, TimeSpan.FromSeconds(5))
         .Until(_ => (DateTime.UtcNow - _pageOpenedAt).TotalSeconds >= 1.1);
@@ -40,6 +45,18 @@ public class RegistrationPage : BasePage
         var soThuHai = int.Parse(ketQuaSoKhop.Groups[3].Value);
         var dapAnCaptcha = ketQuaSoKhop.Groups[2].Value switch { "+" => soThuNhat + soThuHai, _ => soThuNhat - soThuHai };
         EnterText(_captchaAnswer, dapAnCaptcha.ToString());
+        WaitForSubmissionWindow();
+        Submit();
+    }
+    // Cố ý gửi một đáp án toán học hợp lệ nhưng sai để kiểm tra phản hồi CAPTCHA phía máy chủ.
+    public void SubmitWithWrongCaptcha()
+    {
+        var bieuThuc = GetCaptchaExpression();
+        var khop = Regex.Match(bieuThuc, @"(-?\d+)\s*([+−-])\s*(-?\d+)");
+        if (!khop.Success) throw new InvalidOperationException($"Không đọc được CAPTCHA: {bieuThuc}");
+        var a = int.Parse(khop.Groups[1].Value); var b = int.Parse(khop.Groups[3].Value);
+        var dapAnDung = khop.Groups[2].Value == "+" ? a + b : a - b;
+        SetValue(_captchaAnswer, (dapAnDung + 1).ToString());
         WaitForSubmissionWindow();
         Submit();
     }

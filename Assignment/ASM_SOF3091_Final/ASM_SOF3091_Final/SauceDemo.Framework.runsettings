@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <!-- Biến môi trường được tiêm vào testhost của Visual Studio khi chọn file runsettings này. -->
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <CLB_ADMIN_EMAIL>admin@vuhoclb.vn</CLB_ADMIN_EMAIL>
+      <CLB_ADMIN_PASSWORD>CLBVuHo123</CLB_ADMIN_PASSWORD>
+      <CLB_MEMBER_EMAIL>member@vuhoclb.vn</CLB_MEMBER_EMAIL>
+      <CLB_MEMBER_PASSWORD>Member@123</CLB_MEMBER_PASSWORD>
+      <CLB_HEADLESS>false</CLB_HEADLESS>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

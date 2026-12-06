@@ -28,8 +28,9 @@ public class AdminThemThanhVienTests : BaseTest
         Assert.That(_members.CreateFormVisible(), Is.True);
         var hoTenThanhVienMoi = $"TV kiểm thử {DateTime.Now:MMddHHmmssfff}";
         _members.CreateMember(hoTenThanhVienMoi, "", "Boxing", "Võ sinh kiểm thử");
-        Assert.That(_members.MemberExists(hoTenThanhVienMoi), Is.True, "Thành viên mới phải xuất hiện trong danh sách.");
-        Assert.That(_members.BodyText, Does.Contain("Đã thêm thành viên"));
+        Assert.That(_members.BodyText, Does.Contain("Đã thêm thành viên"), $"Lưu thành viên không thành công. URL={Driver.Url}; nội dung trang: {_members.BodyText}");
+        _members.SearchMember(hoTenThanhVienMoi);
+        Assert.That(_members.BodyText, Does.Contain(hoTenThanhVienMoi), $"Không tìm thấy thành viên qua bộ lọc tên. URL={Driver.Url}; nội dung trang: {_members.BodyText}");
     }
 
     [Test]

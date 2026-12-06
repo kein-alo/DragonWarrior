@@ -1,0 +1,212 @@
+================================================================================
+                    NHẬT KÝ KIỂM THỬ CLB VŨ HỔ
+================================================================================
+Bắt đầu       : 06/12/2026 21:33:29
+Kết thúc      : 06/12/2026 21:36:35
+Người kiểm thử: TB01981-Nguyển Quý Kiên
+Website       : https://vuho123.onrender.com/
+Trình duyệt   : Chrome (hiển thị: Có)
+Máy chạy      : KIEN · Microsoft Windows NT 10.0.19045.0 · .NET 10.0.15
+--------------------------------------------------------------------------------
+TỔNG KẾT: 20 ca | Đạt: 20 | Lỗi: 0 | Bỏ qua: 0 | Khác: 0
+================================================================================
+
+[01] [✓] PASSED  |  Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm
+     Tính năng       : Quản trị sản phẩm
+     Thời lượng     : 20.71 giây
+     Kết quả mong đợi: HTML validation chặn gửi khi tên bắt buộc còn trống và giá nhỏ hơn 0
+     Các bước       : Đăng nhập Admin; mở form tạo; bỏ trống tên và chọn giá âm; gửi form
+     Ảnh chụp       : Images/PASSED_Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm_213349_707.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[02] [✓] PASSED  |  Admin_SanPham_TaoSuaVaXoaMem_ThanhCong
+     Tính năng       : Quản trị sản phẩm
+     Thời lượng     : 31.95 giây
+     Kết quả mong đợi: Sản phẩm được tạo và cập nhật đúng dữ liệu, sau đó bị ẩn khỏi danh sách do soft delete
+     Các bước       : Đăng nhập Admin; tạo sản phẩm; tìm xác nhận; sửa tên, giá và tồn kho; xác nhận cập nhật; đưa sản phẩm vào thùng rác
+     Ảnh chụp       : Images/PASSED_Admin_SanPham_TaoSuaVaXoaMem_ThanhCong_213421_794.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[03] [✓] PASSED  |  SanPham_KhachChuaDangNhap_BiChanTruyCap
+     Tính năng       : Quản trị sản phẩm
+     Thời lượng     : 4.69 giây
+     Kết quả mong đợi: Website yêu cầu đăng nhập và không hiển thị dữ liệu quản trị
+     Các bước       : Mở trực tiếp danh sách sản phẩm khi chưa đăng nhập
+     Ảnh chụp       : Images/PASSED_SanPham_KhachChuaDangNhap_BiChanTruyCap_213426_219.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[04] [✓] PASSED  |  Admin_ChuaDangNhap_KhongMoDuocTrangTaoThanhVien
+     Tính năng       : Phân quyền quản trị
+     Thời lượng     : 3.61 giây
+     Kết quả mong đợi: Được chuyển sang đăng nhập hoặc trang từ chối truy cập
+     Các bước       : Không đăng nhập; mở trực tiếp trang tạo thành viên
+     Ảnh chụp       : Images/PASSED_Admin_ChuaDangNhap_KhongMoDuocTrangTaoThanhVien_213429_823.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[05] [✓] PASSED  |  Admin_TaiKhoanMember_KhongMoDuocTrangQuanLyThanhVien
+     Tính năng       : Phân quyền quản trị
+     Thời lượng     : 9.87 giây
+     Kết quả mong đợi: Tài khoản Member không được phép truy cập trang quản trị
+     Các bước       : Đăng nhập bằng tài khoản Member; mở trực tiếp trang tạo thành viên
+     Ảnh chụp       : Images/PASSED_Admin_TaiKhoanMember_KhongMoDuocTrangQuanLyThanhVien_213440_091.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[06] [✓] PASSED  |  Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach
+     Tính năng       : Quản trị thành viên
+     Thời lượng     : 22.09 giây
+     Kết quả mong đợi: Thành viên mới được lưu và xuất hiện trong danh sách
+     Các bước       : Đăng nhập Admin; mở tạo thành viên; nhập họ tên, nhóm, vai trò; lưu
+     Ảnh chụp       : Images/PASSED_Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach_213502_152.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[07] [✓] PASSED  |  DangKyTapThu_CaptchaSai_BaoLoiMayChu
+     Tính năng       : Đăng ký tập thử
+     Thời lượng     : 5.62 giây
+     Kết quả mong đợi: Không gửi biểu mẫu khi CAPTCHA bắt buộc còn trống
+     Các bước       : Mở form; điền dữ liệu và không nhập đáp án CAPTCHA; gửi
+     Ảnh chụp       : Images/PASSED_DangKyTapThu_CaptchaSai_BaoLoiMayChu_213507_773.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[08] [✓] PASSED  |  DangKyTapThu_EmailSaiDinhDang_BaoLoi
+     Tính năng       : Đăng ký tập thử
+     Thời lượng     : 7.90 giây
+     Kết quả mong đợi: Hiển thị lỗi email không hợp lệ
+     Các bước       : Nhập email sai định dạng cùng các trường hợp lệ và CAPTCHA; gửi
+     Ảnh chụp       : Images/PASSED_DangKyTapThu_EmailSaiDinhDang_BaoLoi_213515_583.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[09] [✓] PASSED  |  DangKyTapThu_SoDienThoaiSaiDinhDang_BaoLoi
+     Tính năng       : Đăng ký tập thử
+     Thời lượng     : 6.08 giây
+     Kết quả mong đợi: Hiển thị lỗi định dạng số điện thoại Việt Nam
+     Các bước       : Nhập họ tên, số điện thoại không hợp lệ và CAPTCHA; gửi
+     Ảnh chụp       : Images/PASSED_DangKyTapThu_SoDienThoaiSaiDinhDang_BaoLoi_213521_688.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[10] [✓] PASSED  |  DangKyTapThu_ThieuHoTen_BaoLoiBatBuoc
+     Tính năng       : Đăng ký tập thử
+     Thời lượng     : 4.53 giây
+     Kết quả mong đợi: Hiển thị lỗi bắt buộc nhập họ tên
+     Các bước       : Mở form; bỏ trống họ tên; nhập điện thoại và CAPTCHA; gửi
+     Ảnh chụp       : Images/PASSED_DangKyTapThu_ThieuHoTen_BaoLoiBatBuoc_213526_258.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[11] [✓] PASSED  |  DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn
+     Tính năng       : Đăng ký tập thử
+     Thời lượng     : 7.75 giây
+     Kết quả mong đợi: Đăng ký thành công và chuyển tới trang cảm ơn
+     Các bước       : Mở form; nhập họ tên, điện thoại, email, tuổi; giải CAPTCHA; gửi
+     Ảnh chụp       : Images/PASSED_DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn_213534_018.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[12] [✓] PASSED  |  DangKyTapThu_TuoiNgoaiPhamVi_BaoLoi
+     Tính năng       : Đăng ký tập thử
+     Thời lượng     : 5.20 giây
+     Kết quả mong đợi: Hiển thị lỗi độ tuổi phải từ 5 đến 80
+     Các bước       : Nhập họ tên, điện thoại hợp lệ, tuổi dưới 5 và CAPTCHA; gửi
+     Ảnh chụp       : Images/PASSED_DangKyTapThu_TuoiNgoaiPhamVi_BaoLoi_213539_149.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[13] [✓] PASSED  |  GhiNhoDangNhap_HienThiTrangThaiHopLe
+     Tính năng       : Đăng nhập
+     Thời lượng     : 4.86 giây
+     Kết quả mong đợi: Checkbox phản ánh đúng trạng thái được chọn
+     Các bước       : Mở form; bật rồi tắt Ghi nhớ đăng nhập
+     Ảnh chụp       : Images/PASSED_GhiNhoDangNhap_HienThiTrangThaiHopLe_213543_845.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[14] [✓] PASSED  |  DN01_Admin_DungThongTin
+     Tính năng       : Đăng nhập
+     Thời lượng     : 15.64 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213557_784.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[15] [✓] PASSED  |  DN02_ThanhVien_DungThongTin
+     Tính năng       : Đăng nhập
+     Thời lượng     : 8.81 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213608_544.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[16] [✓] PASSED  |  DN03_SaiMatKhau
+     Tính năng       : Đăng nhập
+     Thời lượng     : 6.50 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213614_990.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[17] [✓] PASSED  |  DN04_EmailKhongTonTai
+     Tính năng       : Đăng nhập
+     Thời lượng     : 4.64 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213619_635.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[18] [✓] PASSED  |  DN05_ThieuMatKhau
+     Tính năng       : Đăng nhập
+     Thời lượng     : 3.49 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213623_144.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[19] [✓] PASSED  |  DN06_ThieuEmail
+     Tính năng       : Đăng nhập
+     Thời lượng     : 5.53 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213628_694.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
+
+[20] [✓] PASSED  |  DN07_EmailKhongHopLe
+     Tính năng       : Đăng nhập
+     Thời lượng     : 4.89 giây
+     Kết quả mong đợi: Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp
+     Các bước       : Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form
+     Ảnh chụp       : Images/PASSED_KiemTraDangNhap_213633_303.png
+     Thông báo lỗi  :
+       (không có)
+--------------------------------------------------------------------------------
