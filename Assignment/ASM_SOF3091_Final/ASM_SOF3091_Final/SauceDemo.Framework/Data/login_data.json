@@ -1,0 +1,10 @@
+[
+  { "CaseName": "TC01_Normal_StandardUser",          "Category": "Normal",   "Username": "standard_user",           "Password": "secret_sauce",       "IsSuccess": true,  "ExpectedMessage": "Products" },
+  { "CaseName": "TC02_Normal_PerformanceGlitchUser", "Category": "Normal",   "Username": "performance_glitch_user", "Password": "secret_sauce",       "IsSuccess": true,  "ExpectedMessage": "Products" },
+  { "CaseName": "TC03_Error_LockedOutUser",          "Category": "Error",    "Username": "locked_out_user",         "Password": "secret_sauce",       "IsSuccess": false, "ExpectedMessage": "Sorry, this user has been locked out" },
+  { "CaseName": "TC04_Error_WrongPassword",          "Category": "Error",    "Username": "standard_user",           "Password": "wrong_password_123", "IsSuccess": false, "ExpectedMessage": "Username and password do not match" },
+  { "CaseName": "TC05_Error_UnknownUser",            "Category": "Error",    "Username": "no_such_user",            "Password": "secret_sauce",       "IsSuccess": false, "ExpectedMessage": "Username and password do not match" },
+  { "CaseName": "TC06_Boundary_EmptyUsername",       "Category": "Boundary", "Username": "",                        "Password": "secret_sauce",       "IsSuccess": false, "ExpectedMessage": "Username is required" },
+  { "CaseName": "TC07_Boundary_EmptyPassword",       "Category": "Boundary", "Username": "standard_user",           "Password": "",                   "IsSuccess": false, "ExpectedMessage": "Password is required" },
+  { "CaseName": "TC08_Boundary_BothEmpty",           "Category": "Boundary", "Username": "",                        "Password": "",                   "IsSuccess": false, "ExpectedMessage": "Username is required" }
+]
