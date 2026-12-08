@@ -54,12 +54,24 @@ public abstract class BaseTest
             TinhNang = metadata?.Feature ?? "Chưa phân loại",
             CacBuoc = metadata?.Steps ?? "",
             KetQuaMongDoi = metadata?.Expected ?? "",
+            KetQuaThucTe = TaoKetQuaThucTe(trangThai, loi),
             TrangThai = trangThai,
             ThoiLuongGiay = (DateTime.UtcNow - _batDau).TotalSeconds,
             ThongBaoLoi = loi,
             DuongDanAnhTuongDoi = anhTuongDoi,
             ThoiDiemKetThuc = DateTime.Now
         });
+    }
+
+    // Ghi kết quả assert thực tế nếu ca lỗi; nếu đạt thì ghi nhận rõ các kiểm tra đã thỏa mãn.
+    private static string TaoKetQuaThucTe(string trangThai, string thongBao)
+    {
+        if (trangThai.Equals("Passed", StringComparison.OrdinalIgnoreCase))
+            return "Đạt: các bước kiểm tra thực tế thỏa mãn kết quả mong đợi.";
+        if (!string.IsNullOrWhiteSpace(thongBao)) return thongBao.Trim();
+        return trangThai.Equals("Skipped", StringComparison.OrdinalIgnoreCase)
+            ? "Bỏ qua: " + TestContext.CurrentContext.Result.Message
+            : $"Kết quả thực tế: {trangThai}.";
     }
 
     private static IWebDriver TaoTrinhDuyet(AppSettings settings)

@@ -10,6 +10,7 @@ public sealed class TestExecutionRecord
     public string TinhNang { get; init; } = "";
     public string CacBuoc { get; init; } = "";
     public string KetQuaMongDoi { get; init; } = "";
+    public string KetQuaThucTe { get; init; } = "";
     public string TrangThai { get; init; } = "";
     public double ThoiLuongGiay { get; init; }
     public string ThongBaoLoi { get; init; } = "";

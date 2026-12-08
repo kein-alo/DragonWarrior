@@ -1,7 +1,7 @@
 [
   { "CaseName": "DN01_Admin_DungThongTin", "Category": "DangNhapHopLe", "Account": "Admin", "Email": "${CLB_ADMIN_EMAIL}", "Password": "${CLB_ADMIN_PASSWORD}", "ExpectedPath": "/admin" },
   { "CaseName": "DN02_ThanhVien_DungThongTin", "Category": "DangNhapHopLe", "Account": "Member", "Email": "${CLB_MEMBER_EMAIL}", "Password": "${CLB_MEMBER_PASSWORD}", "ExpectedPath": "/portal" },
-  { "CaseName": "DN03_SaiMatKhau", "Category": "DangNhapThatBai", "Account": "Admin", "Email": "admin@vuhoclb.vn", "Password": "sai-mat-khau-kiem-thu", "ExpectedError": "Email hoặc mật khẩu không đúng." },
+  { "CaseName": "DN03_SaiMatKhau", "Category": "DangNhapThatBai", "Account": "Admin", "Email": "${CLB_ADMIN_EMAIL}", "Password": "sai-mat-khau-kiem-thu", "ExpectedError": "Email hoặc mật khẩu không đúng." },
   { "CaseName": "DN04_EmailKhongTonTai", "Category": "DangNhapThatBai", "Account": "Email lạ", "Email": "khong-ton-tai@example.invalid", "Password": "MatKhau@123", "ExpectedError": "Email hoặc mật khẩu không đúng." },
   { "CaseName": "DN05_ThieuMatKhau", "Category": "DuLieuBien", "Account": "Thiếu mật khẩu", "Email": "admin@vuhoclb.vn", "Password": "", "ExpectedError": "Vui lòng nhập mật khẩu" },
   { "CaseName": "DN06_ThieuEmail", "Category": "DuLieuBien", "Account": "Thiếu email", "Email": "", "Password": "MatKhau@123", "ExpectedError": "Vui lòng nhập email" },
