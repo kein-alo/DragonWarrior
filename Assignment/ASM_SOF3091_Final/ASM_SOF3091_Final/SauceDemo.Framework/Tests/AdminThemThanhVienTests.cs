@@ -16,7 +16,7 @@ public class AdminThemThanhVienTests : BaseTest
 
     [Test]
     [Category("AdminThemThanhVien")]
-    [TestMetadata(Feature = "Quản trị thành viên", Steps = "Đăng nhập Admin; mở tạo thành viên; nhập họ tên, nhóm, vai trò; lưu", Expected = "Thành viên mới được lưu và xuất hiện trong danh sách")]
+    [TestMetadata(Feature = "Quản trị thành viên", Steps = "Đăng nhập Admin; mở tạo thành viên; nhập họ tên, nhóm, vai trò và chọn giới tính bắt buộc; lưu", Expected = "Thành viên mới được lưu và xuất hiện trong danh sách")]
     public void Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach()
     {
         Assert.That(Settings.AdminEmail, Is.Not.Empty, "Thiếu CLB_ADMIN_EMAIL.");

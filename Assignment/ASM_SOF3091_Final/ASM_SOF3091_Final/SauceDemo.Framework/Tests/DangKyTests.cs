@@ -16,22 +16,21 @@ public class DangKyTests : BaseTest
 
     [Test]
     [Category("DangKy")]
-    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Mở form; nhập họ tên, điện thoại, email, tuổi; giải CAPTCHA; gửi", Expected = "Đăng ký thành công và chuyển tới trang cảm ơn")]
+    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Mở form; nhập họ tên, điện thoại, email, ngày sinh và giới tính; đồng ý chính sách, điều khoản và giải CAPTCHA; gửi", Expected = "Đăng ký thành công và chuyển tới trang cảm ơn")]
     public void DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn()
     {
         _trangDangKy.Open();
         _trangDangKy.SetName($"Kiểm thử tự động {DateTime.Now:MMddHHmmss}");
         _trangDangKy.SetPhone($"09{DateTime.Now:HHmmssfff}"[..10]);
         _trangDangKy.SetEmail($"kiemthu{DateTime.Now:MMddHHmmss}@example.invalid");
-        _trangDangKy.SetAge("25");
         _trangDangKy.AnswerCaptchaAndSubmit();
-        Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky/cam-on"));
+        Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky/cam-on"), $"Đăng ký hợp lệ không hoàn tất. URL={Driver.Url}; nội dung trang: {_trangDangKy.BodyText}");
         Assert.That(_trangDangKy.BodyText, Does.Contain("đăng ký" ).IgnoreCase);
     }
 
     [Test]
     [Category("DangKy")]
-    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Mở form; bỏ trống họ tên; nhập điện thoại và CAPTCHA; gửi", Expected = "Hiển thị lỗi bắt buộc nhập họ tên")]
+    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Bỏ trống họ tên; nhập điện thoại, ngày sinh, giới tính, đồng ý chính sách/điều khoản và CAPTCHA; gửi", Expected = "Hiển thị lỗi bắt buộc nhập họ tên")]
     public void DangKyTapThu_ThieuHoTen_BaoLoiBatBuoc()
     {
         _trangDangKy.Open();
@@ -43,7 +42,7 @@ public class DangKyTests : BaseTest
 
     [Test]
     [Category("DangKy")]
-    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Nhập họ tên, số điện thoại không hợp lệ và CAPTCHA; gửi", Expected = "Hiển thị lỗi định dạng số điện thoại Việt Nam")]
+    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Nhập họ tên, điện thoại sai; hoàn thành ngày sinh, giới tính, đồng ý chính sách/điều khoản và CAPTCHA; gửi", Expected = "Hiển thị lỗi định dạng số điện thoại Việt Nam")]
     public void DangKyTapThu_SoDienThoaiSaiDinhDang_BaoLoi()
     {
         _trangDangKy.Open();
@@ -56,22 +55,21 @@ public class DangKyTests : BaseTest
 
     [Test]
     [Category("DangKy")]
-    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Nhập họ tên, điện thoại hợp lệ, tuổi dưới 5 và CAPTCHA; gửi", Expected = "Hiển thị lỗi độ tuổi phải từ 5 đến 80")]
-    public void DangKyTapThu_TuoiNgoaiPhamVi_BaoLoi()
+    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Nhập ngày sinh cho người dưới 5 tuổi; hoàn thành các trường và đồng ý bắt buộc; gửi form", Expected = "Server từ chối đăng ký và báo người đăng ký phải từ 5 tuổi trở lên")]
+    public void DangKyTapThu_NguoiDuoiNamTuoi_BiTuChoi()
     {
         _trangDangKy.Open();
         _trangDangKy.SetName("Ca kiểm thử ngoài tuổi");
         _trangDangKy.SetPhone("0912345678");
-        _trangDangKy.SetAge("4");
+        _trangDangKy.SetDateOfBirth(DateTime.Today.AddYears(-4));
         _trangDangKy.AnswerCaptchaAndSubmit();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"));
-        Assert.That(_trangDangKy.IsInputHopLe("Age"), Is.False, "Trường tuổi ngoài min=5 phải bị HTML constraint validation chặn.");
-        Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"), "Dữ liệu ngoài giới hạn không được gửi lên server.");
+        Assert.That(_trangDangKy.GetFeedbackText(), Does.Contain("từ 5 tuổi trở lên"), $"Validation ngày sinh không đúng. URL={Driver.Url}; nội dung trang: {_trangDangKy.BodyText}");
     }
 
     [Test]
     [Category("DangKy")]
-    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Nhập email sai định dạng cùng các trường hợp lệ và CAPTCHA; gửi", Expected = "Hiển thị lỗi email không hợp lệ")]
+    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Nhập email sai định dạng; hoàn thành các trường bắt buộc, đồng ý chính sách/điều khoản và CAPTCHA; gửi", Expected = "Trình duyệt chặn email không đúng cú pháp")]
     public void DangKyTapThu_EmailSaiDinhDang_BaoLoi()
     {
         _trangDangKy.Open();
@@ -85,13 +83,12 @@ public class DangKyTests : BaseTest
 
     [Test]
     [Category("DangKy")]
-    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Mở form; điền dữ liệu và không nhập đáp án CAPTCHA; gửi", Expected = "Không gửi biểu mẫu khi CAPTCHA bắt buộc còn trống")]
+    [TestMetadata(Feature = "Đăng ký tập thử", Steps = "Điền các trường bắt buộc, đồng ý chính sách/điều khoản và gửi đáp án CAPTCHA sai", Expected = "Server giữ form và báo kết quả phép tính không đúng")]
     public void DangKyTapThu_CaptchaSai_BaoLoiMayChu()
     {
         _trangDangKy.Open();
         _trangDangKy.SetName("Ca kiểm thử CAPTCHA");
         _trangDangKy.SetPhone("0912345678");
-        _trangDangKy.SetAge("25");
         // Gửi đáp án hợp lệ về kiểu dữ liệu nhưng sai phép tính để xác nhận kiểm tra CAPTCHA trên server.
         _trangDangKy.SubmitWithWrongCaptcha();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky"));

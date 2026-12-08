@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # Không dùng --settings để biến CLB_HEADLESS của shell không bị file runsettings ghi đè.
+      # Tài khoản kiểm thử vẫn được ConfigReader đọc từ SauceDemo.Framework.runsettings.
+      - name: Test (Chrome headless)
+        env:
+          CLB_HEADLESS: 'true'
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --no-build --configuration Release
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bao-cao-kiem-thu
+          path: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/
+          if-no-files-found: ignore

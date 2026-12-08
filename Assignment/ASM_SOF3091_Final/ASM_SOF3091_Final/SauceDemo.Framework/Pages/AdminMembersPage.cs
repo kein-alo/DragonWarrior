@@ -1,5 +1,4 @@
 using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
 using ClbVo.Framework.Config;
 
 namespace ClbVo.Framework.Pages;
@@ -20,6 +19,18 @@ public class AdminMembersPage : BasePage
         oChonNhom.Click();
         oChonNhom.FindElement(By.CssSelector($"option[value='{nhom}']")).Click();
         SetValue(By.Id("Role"), vaiTro);
+        // Website hiện yêu cầu chọn giới tính. Điền các select bắt buộc còn ở giá trị rỗng,
+        // giữ nguyên nhóm đã chọn ở phía trên.
+        foreach (var select in Driver.FindElements(By.CssSelector("form.admin-form select[required]")))
+        {
+            var giaTriHienTai = select.GetAttribute("value");
+            if (string.IsNullOrWhiteSpace(giaTriHienTai))
+            {
+                var giaTriHopLe = select.FindElements(By.TagName("option"))
+                    .FirstOrDefault(option => !string.IsNullOrWhiteSpace(option.GetAttribute("value")));
+                giaTriHopLe?.Click();
+            }
+        }
         // Gửi đúng form tạo thành viên; requestSubmit vẫn thực thi HTML validation và tránh nút bị footer che.
         var nutLuuThanhVien = WaitVisible(By.CssSelector("form.admin-form button[type='submit']"));
         ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].form.requestSubmit(arguments[0]);", nutLuuThanhVien);

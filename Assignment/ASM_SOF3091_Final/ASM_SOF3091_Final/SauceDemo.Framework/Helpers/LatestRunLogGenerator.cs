@@ -49,6 +49,7 @@ public static class LatestRunLogGenerator
                 noiDung.AppendLine($"     Tính năng       : {banGhi.TinhNang}");
                 noiDung.AppendLine($"     Thời lượng     : {banGhi.ThoiLuongGiay.ToString("F2", CultureInfo.InvariantCulture)} giây");
                 noiDung.AppendLine($"     Kết quả mong đợi: {GiaTriHoacKhongCo(banGhi.KetQuaMongDoi)}");
+                noiDung.AppendLine($"     Kết quả thực tế: {GiaTriHoacKhongCo(banGhi.KetQuaThucTe)}");
                 noiDung.AppendLine($"     Các bước       : {GiaTriHoacKhongCo(banGhi.CacBuoc)}");
                 noiDung.AppendLine($"     Ảnh chụp       : {GiaTriHoacKhongCo(banGhi.DuongDanAnhTuongDoi)}");
                 noiDung.AppendLine("     Thông báo lỗi  :");
