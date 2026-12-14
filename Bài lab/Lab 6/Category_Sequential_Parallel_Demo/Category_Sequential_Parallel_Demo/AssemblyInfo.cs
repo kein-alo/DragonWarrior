@@ -1,5 +1,7 @@
 using NUnit.Framework;
 
-// Cho phép các TestFixture chạy song song, tối đa 4 luồng.
+// Chỉ cho phép các TestFixture khác nhau chạy song song.
 [assembly: Parallelizable(ParallelScope.Fixtures)]
+
+// Tối đa 4 worker chạy đồng thời.
 [assembly: LevelOfParallelism(4)]
