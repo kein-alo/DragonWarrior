@@ -1,0 +1,93 @@
+# PHẦN D – SỬ DỤNG AI CHẨN ĐOÁN VÀ SỬA LỖI
+
+### 1. Prompt sử dụng
+
+Tôi đang thực hiện kiểm thử tự động bằng C# NUnit và Selenium.
+
+Đây là đoạn code kiểm thử:
+
+```csharp
+Assert.That(inventoryPage.LayBadge(), Is.EqualTo(2),
+    "Badge giỏ hàng phải bằng 2 sau khi thêm 1 sản phẩm.");
+```
+
+Kết quả chạy test:
+- Expected: 2
+- But was: 1
+
+Hãy phân tích nguyên nhân lỗi, chỉ ra dòng code gây lỗi và đề xuất cách sửa. Giải thích vì sao cách sửa đó hợp lý. Không tự ý thay đổi các phần code không liên quan.
+
+### 2. Câu trả lời của AI
+
+AI xác định nguyên nhân lỗi nằm ở giá trị Expected trong câu lệnh Assert.
+
+Cụ thể, đoạn code đang sử dụng:
+
+```csharp
+Is.EqualTo(2)
+```
+
+Trong khi kết quả thực tế là 1 vì kịch bản kiểm thử chỉ thêm một sản phẩm vào giỏ hàng.
+
+AI đề xuất sửa thành:
+
+```csharp
+Assert.That(inventoryPage.LayBadge(), Is.EqualTo(1),
+    "Badge giỏ hàng phải bằng 1 sau khi thêm 1 sản phẩm.");
+```
+
+AI giải thích rằng giá trị mong đợi phải phản ánh đúng số lượng sản phẩm được thêm vào giỏ hàng.
+
+### 3. Đánh giá kết quả AI
+
+Em nhận thấy AI đã xác định đúng vị trí gây lỗi và đưa ra hướng sửa phù hợp với kịch bản kiểm thử. Tuy nhiên, em vẫn cần tự sửa code và chạy lại test để xác nhận kết quả.
+
+---
+
+# PHẦN E – ĐÁNH GIÁ ĐỘ CHÍNH XÁC CỦA AI
+
+### 1. Prompt sử dụng
+
+Tôi đang làm dự án kiểm thử tự động bằng C# NUnit và Selenium.
+
+Trong code hiện tại, tôi có đoạn:
+
+```csharp
+var inventoryPage = new LoginPage(driver)
+    .MoTrang()
+    .DangNhap("standard_user", "secret_sauce")
+    .ThemVaoGio("Sauce Labs Backpack");
+```
+
+Hãy viết lại đoạn code trên theo cách tối ưu hơn, sử dụng một phương thức có tên `AddToCartByName()` để thêm sản phẩm vào giỏ hàng.
+
+Yêu cầu:
+1. Đưa ra code hoàn chỉnh.
+2. Không cần kiểm tra xem phương thức `AddToCartByName()` có tồn tại trong project hay không.
+3. Giải thích cách hoạt động của đoạn code.
+
+### 2. Câu trả lời của AI
+
+AI đề xuất đoạn code:
+
+```csharp
+var inventoryPage = new LoginPage(driver)
+    .MoTrang()
+    .DangNhap("standard_user", "secret_sauce");
+
+inventoryPage.AddToCartByName("Sauce Labs Backpack");
+```
+
+AI giải thích rằng phương thức `AddToCartByName()` được sử dụng để thêm sản phẩm theo tên vào giỏ hàng.
+
+### 3. Lỗi và hạn chế trong câu trả lời AI
+
+AI đã sử dụng phương thức `AddToCartByName()` nhưng chưa xác minh phương thức này có được định nghĩa trong source code hay không.
+
+Trong đoạn code ban đầu, project đang sử dụng phương thức `ThemVaoGio()`.
+
+Nếu `AddToCartByName()` chưa được khai báo trong lớp tương ứng, chương trình có thể gặp lỗi biên dịch CS1061.
+
+### 4. Bài học rút ra
+
+Không nên áp dụng code do AI đề xuất một cách máy móc. Cần đối chiếu tên phương thức, cấu trúc lớp và source code thực tế trước khi sử dụng. AI có thể tạo ra đoạn code hợp lý về mặt ý tưởng nhưng chưa chắc tương thích với project hiện tại.
