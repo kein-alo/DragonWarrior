@@ -1,6 +1,6 @@
 # CLB Vũ Hổ – Bộ kiểm thử giao diện tự động
 
-[![CI](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml/badge.svg?branch=kien)](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml)
+[![CI](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
 ![NUnit](https://img.shields.io/badge/NUnit-4.3.2-22A559)
 ![Selenium](https://img.shields.io/badge/Selenium%20WebDriver-4.52.0-43B02A?logo=selenium&logoColor=white)
