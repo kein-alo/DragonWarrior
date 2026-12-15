@@ -48,10 +48,10 @@ Trình duyệt hỗ trợ trong mã: **Chrome** (mặc định), Firefox, Edge.
 
 ```text
 DragonWarrior/                                  # kho Git
+├── .github/workflows/tests.yml                 # CI (GitHub chỉ đọc workflow ở gốc kho)
 └── Assignment/
     ├── README.md                               # file này
     └── ASM_SOF3091_Final/ASM_SOF3091_Final/    # thư mục gốc của dự án
-        ├── .github/workflows/tests.yml           # CI (tên hiển thị: tests)
         ├── .gitignore
         ├── VuHo.Framework.slnx              # Solution
         ├── VuHo.Framework.runsettings       # Biến môi trường test (tài khoản, headless)
@@ -287,12 +287,12 @@ Hoặc sửa thẳng `<CLB_HEADLESS>true</CLB_HEADLESS>` trong `VuHo.Framework.r
 
 ### 4.6. Chạy tự động trên CI (GitHub Actions)
 
-Workflow `.github/workflows/tests.yml` (tên hiển thị `tests`) nằm trong **thư mục gốc dự án** `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/`, cùng chỗ với `VuHo.Framework.slnx`. GitHub chỉ đọc workflow ở **gốc kho Git**, nên thư mục này phải là gốc của kho thì CI mới chạy. Workflow chạy khi:
+Workflow `.github/workflows/tests.yml` (tên hiển thị `tests`) đặt ở **gốc kho** `DragonWarrior`, vì GitHub chỉ đọc workflow ở đó. Workflow chạy khi:
 
 - **push lên bất kỳ nhánh nào**;
 - **pull request nhắm vào nhánh `main`**.
 
-Job `test` chạy trên `ubuntu-latest` với biến `HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình), gồm các bước theo thứ tự:
+Job `test` chạy trên `ubuntu-latest` với biến `HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình). Vì solution nằm trong thư mục con, mọi bước `run` dùng `working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final`. Các bước theo thứ tự:
 
 | # | Bước | Lệnh / hành động |
 |---|---|---|
@@ -303,7 +303,7 @@ Job `test` chạy trên `ubuntu-latest` với biến `HEADLESS=true` (Chrome ch�
 | 5 | Test | `dotnet test VuHo.Framework.slnx -c Release --no-build --logger "trx;LogFileName=results.trx" --results-directory TestResults` |
 | 6 | Upload reports | `actions/upload-artifact@v4`, chạy **kể cả khi test lỗi** (`if: always()`) |
 
-Các lệnh ở bước 3–5 chạy tại thư mục gốc dự án (nơi có `VuHo.Framework.slnx`). Muốn chạy y hệt CI trên máy bạn:
+Muốn chạy y hệt CI trên máy bạn (tại thư mục gốc dự án, nơi có `VuHo.Framework.slnx`):
 
 ```bash
 dotnet restore VuHo.Framework.slnx
@@ -316,19 +316,18 @@ HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `TestResults/` | Kết quả dạng TRX (`results.trx`) |
+| `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/TestResults/` | Kết quả dạng TRX (`results.trx`) |
+| `**/TestResults/CLB_VuHo/` | Báo cáo HTML/Excel/PDF, `Images/`, `LatestTestRun.log` ([mục 10](#10-báo-cáo-đầu-ra)) |
 | `**/bin/Release/**/Screenshots/` | Thư mục ảnh chụp màn hình (nếu có) |
 | `**/bin/Release/**/Logs/` | Thư mục nhật ký (nếu có) |
 
-> Thư mục `VuHo.Framework/TestResults/CLB_VuHo/` (báo cáo HTML/Excel/PDF, `Images/`, `LatestTestRun.log` ở [mục 10](#10-báo-cáo-đầu-ra)) **không nằm** trong danh sách đường dẫn tải lên ở trên.
-
 > Workflow không truyền `--settings`; tài khoản kiểm thử do `ConfigReader` tự tìm trong file `VuHo.Framework.runsettings` (xem [mục 9](#9-cấu-hình)).
 
-**Xem kết quả CI:** vào tab **Actions** của kho → chọn lượt chạy mới nhất → xem log từng bước; cuối trang, mục *Artifacts*, tải `test-reports` để lấy `results.trx` và các thư mục đính kèm.
+**Xem kết quả CI:** vào tab **Actions** của kho → chọn lượt chạy mới nhất → xem log từng bước; cuối trang, mục *Artifacts*, tải `test-reports` để lấy `results.trx` và các báo cáo.
 
 **Nếu CI không hiện hoặc huy hiệu bị vỡ**, kiểm tra theo thứ tự:
 
-1. File phải nằm ở `.github/workflows/tests.yml` **ngay gốc kho Git**. Nếu kho là `DragonWarrior` (chứa cả `Assignment/`), GitHub sẽ không thấy workflow nằm sâu bên trong; hãy chuyển thư mục `.github` lên gốc kho và thêm `working-directory` cho các bước, hoặc dùng thư mục dự án làm gốc kho.
+1. File phải nằm đúng `DragonWarrior/.github/workflows/tests.yml` (gốc kho, không phải trong `Assignment`). Nếu trong tab Actions chỉ thấy workflow cũ `CI` (`ci.yml`) thì `tests.yml` chưa được push lên đúng chỗ; hãy xóa `ci.yml` cũ để khỏi chạy trùng.
 2. Đã push lên GitHub chưa. Workflow chạy cho **mọi nhánh khi push**, nhưng với **pull request** chỉ chạy khi nhắm vào `main`.
 3. Huy hiệu CI chỉ hiển thị trạng thái của **nhánh mặc định (`main`)**. Cho tới khi workflow được merge vào `main`, huy hiệu sẽ trống; hãy mở Pull Request từ nhánh của bạn vào `main` rồi merge.
 4. Kho **Private** sẽ làm ảnh huy hiệu không hiện trong README (GitHub không gửi thông tin đăng nhập cho ảnh nhúng). Khi đó hãy xem trạng thái ở tab Actions, hoặc chuyển kho sang Public sau khi đã gỡ mật khẩu khỏi `runsettings`.
