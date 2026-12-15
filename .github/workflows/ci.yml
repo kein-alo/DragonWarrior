@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Test (Chrome headless)
+        env:
+          CLB_HEADLESS: 'true'
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --no-build --configuration Release
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bao-cao-kiem-thu
+          path: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/
+          if-no-files-found: ignore
