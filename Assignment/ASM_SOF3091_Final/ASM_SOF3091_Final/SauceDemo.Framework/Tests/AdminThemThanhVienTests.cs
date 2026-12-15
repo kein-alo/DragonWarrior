@@ -27,10 +27,19 @@ public class AdminThemThanhVienTests : BaseTest
         _members.OpenCreate();
         Assert.That(_members.CreateFormVisible(), Is.True);
         var hoTenThanhVienMoi = $"TV kiểm thử {DateTime.Now:MMddHHmmssfff}";
-        _members.CreateMember(hoTenThanhVienMoi, "", "Boxing", "Võ sinh kiểm thử");
-        Assert.That(_members.BodyText, Does.Contain("Đã thêm thành viên"), $"Lưu thành viên không thành công. URL={Driver.Url}; nội dung trang: {_members.BodyText}");
-        _members.SearchMember(hoTenThanhVienMoi);
-        Assert.That(_members.BodyText, Does.Contain(hoTenThanhVienMoi), $"Không tìm thấy thành viên qua bộ lọc tên. URL={Driver.Url}; nội dung trang: {_members.BodyText}");
+        try
+        {
+            _members.CreateMember(hoTenThanhVienMoi, "", "Boxing", "Võ sinh kiểm thử");
+            Assert.That(_members.BodyText, Does.Contain("Đã thêm thành viên"), $"Lưu thành viên không thành công. URL={Driver.Url}; nội dung trang: {_members.BodyText}");
+            _members.SearchMember(hoTenThanhVienMoi);
+            Assert.That(_members.BodyText, Does.Contain(hoTenThanhVienMoi), $"Không tìm thấy thành viên qua bộ lọc tên. URL={Driver.Url}; nội dung trang: {_members.BodyText}");
+        }
+        finally
+        {
+            // Dọn đúng duy nhất bản ghi vừa tạo để lượt chạy sau không làm bẩn danh sách Admin.
+            try { _members.DuaThanhVienVaoThungRac(hoTenThanhVienMoi); }
+            catch (Exception loiDonDep) { TestContext.Progress.WriteLine($"Không dọn được thành viên thử: {loiDonDep.Message}"); }
+        }
     }
 
     [Test]

@@ -1,6 +1,6 @@
-namespace SauceDemo.Framework.Pages;
+namespace ClbVo.Framework.Pages;
 
-/// <summary>Mã (slug) sản phẩm của SauceDemo - dữ liệu, không phải locator.</summary>
+/// <summary>Mã sản phẩm mẫu dùng chung với các page giỏ hàng và thanh toán.</summary>
 public static class Products
 {
     public const string Backpack = "sauce-labs-backpack";

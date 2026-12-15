@@ -1,7 +1,7 @@
 using OpenQA.Selenium;
-using SauceDemo.Framework.Config;
+using ClbVo.Framework.Config;
 
-namespace SauceDemo.Framework.Pages;
+namespace ClbVo.Framework.Pages;
 
 /// <summary>Bước 1 của thanh toán (Checkout: Your Information).</summary>
 public class CheckoutPage : BasePage

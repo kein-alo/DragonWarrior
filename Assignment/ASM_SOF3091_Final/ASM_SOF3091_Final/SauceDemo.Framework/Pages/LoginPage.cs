@@ -13,12 +13,10 @@ public sealed class LoginPage : BasePage
     {
         SetValue(By.Id("Email"), email);
         SetValue(By.Id("Password"), password);
-        // Lưu trạng thái trước khi gửi vì DOM có thể bị thay ngay khi trang điều hướng.
-        var emailHopLeTrongTrinhDuyet = IsInputHopLe("Email");
+        // Form dùng thuộc tính required/email của HTML; trường thiếu hoặc sai cú pháp sẽ bị trình duyệt chặn.
+        var bieuMauHopLe = (bool)((IJavaScriptExecutor)Driver).ExecuteScript("return document.querySelector('form').checkValidity();")!;
+        if (!bieuMauHopLe) return;
         Click(By.CssSelector("form button[type='submit'], form input[type='submit']"));
-
-        // Email sai cú pháp bị browser chặn trước khi gửi nên không có navigation hoặc server error để chờ.
-        if (!emailHopLeTrongTrinhDuyet) return;
 
         // Chờ tới khi server điều hướng sau đăng nhập hoặc render validation/lỗi đăng nhập.
         new WebDriverWait(Driver, TimeSpan.FromSeconds(Settings.TimeoutSeconds)).Until(trinhDuyet =>
@@ -43,40 +41,11 @@ public sealed class LoginPage : BasePage
         }) ?? "";
     }
     public bool IsInputHopLe(string id) => (bool)((IJavaScriptExecutor)Driver).ExecuteScript("return document.getElementById(arguments[0]).checkValidity();", id)!;
+    public string GetValidationMessage(string id) => (string)((IJavaScriptExecutor)Driver).ExecuteScript("return document.getElementById(arguments[0]).validationMessage;", id)!;
     public void SetRememberMe(bool checkedState)
     {
         var box = WaitVisible(By.Id("RememberMe"));
         if (box.Selected != checkedState) box.Click();
     }
     public bool IsRememberMeChecked() => WaitVisible(By.Id("RememberMe")).Selected;
-using SauceDemo.Framework.Config;
-
-namespace SauceDemo.Framework.Pages;
-
-public class LoginPage : BasePage
-{
-    // Locator ổn định (data-test), để private - đổi giao diện chỉ sửa tại đây (Y4)
-    private readonly By _usernameInput = By.CssSelector("[data-test='username']");
-    private readonly By _passwordInput = By.CssSelector("[data-test='password']");
-    private readonly By _loginButton   = By.CssSelector("[data-test='login-button']");
-    private readonly By _errorMessage  = By.CssSelector("[data-test='error']");
-    private readonly By _errorClose    = By.CssSelector("[data-test='error-button']");
-
-    public LoginPage(IWebDriver driver, AppSettings settings) : base(driver, settings) { }
-
-    public void Open() => Driver.Navigate().GoToUrl(Settings.BaseUrl);
-
-    public void Login(string username, string password)
-    {
-        EnterText(_usernameInput, username);
-        EnterText(_passwordInput, password);
-        Click(_loginButton);
-    }
-
-    /// <summary>Chờ thông báo lỗi xuất hiện (có độ trễ) rồi trả về nội dung.</summary>
-    public string GetErrorMessage() => WaitTextNotEmpty(_errorMessage);
-
-    public void DismissError() => Click(_errorClose);
-
-    public bool IsErrorGone() => WaitInvisible(_errorMessage);
 }

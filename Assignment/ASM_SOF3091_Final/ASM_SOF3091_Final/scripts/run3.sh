@@ -6,7 +6,7 @@ mkdir -p Reports
 pass=0
 for i in 1 2 3; do
   echo "================ LẦN CHẠY $i/3 ================"
-  dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj \
+  dotnet test VuHo.Framework.slnx \
     --logger "trx;LogFileName=run$i.trx" \
     --logger "console;verbosity=normal" \
     --results-directory ./Reports 2>&1 | tee "Reports/run$i.log"

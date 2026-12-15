@@ -13,7 +13,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lab7_PhanC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a688a2d7a76ac1e0cf57faa3a13a6a2971dd178")]
+=======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04113baa037fa9dbd34c51e513cc04c46575081f")]
+>>>>>>> 071d669a69c98ae1bd29b83000c9581701c6ff7d
 [assembly: System.Reflection.AssemblyProductAttribute("Lab7_PhanC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lab7_PhanC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

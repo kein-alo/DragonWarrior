@@ -1,6 +1,10 @@
 {
   "version": 2,
+<<<<<<< HEAD
+  "dgSpecHash": "5rVZoSz5BzY=",
+=======
   "dgSpecHash": "RUg8gLVkz7U=",
+>>>>>>> 071d669a69c98ae1bd29b83000c9581701c6ff7d
   "success": true,
   "projectFilePath": "C:\\Users\\baoan\\Desktop\\FPT_CAO_DANG\\SOF3091\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\Lab7_PhanC.csproj",
   "expectedPackageFiles": [

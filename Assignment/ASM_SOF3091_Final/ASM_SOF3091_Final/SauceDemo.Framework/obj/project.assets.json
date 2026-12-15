@@ -1872,9 +1872,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
-      "projectName": "SauceDemo.Framework",
-      "projectPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
+      "projectUniqueName": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\VuHo.Framework.csproj",
+      "projectName": "VuHo.Framework",
+      "projectPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\VuHo.Framework.csproj",
       "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
       "outputPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\obj\\",
       "projectStyle": "PackageReference",

@@ -10,6 +10,9 @@ public sealed class AdminProductsPage : BasePage
     private readonly By _danhMuc = By.Id("CategoryId");
     private readonly By _giaBan = By.Id("Price");
     private readonly By _tonKho = By.Id("Stock");
+    private readonly By _tonKhoChiDoc = By.CssSelector(".admin-form input[type='number'][readonly]");
+    private readonly By _donViTinh = By.Id("UnitName");
+    private readonly By _nguongTonKho = By.Id("MinimumStock");
 
     public AdminProductsPage(IWebDriver driver, AppSettings settings) : base(driver, settings) { }
 
@@ -52,7 +55,15 @@ public sealed class AdminProductsPage : BasePage
         if (danhMucHopLe is null) throw new InvalidOperationException("Biểu mẫu không có danh mục sản phẩm đang hoạt động.");
         ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].value=arguments[1]; arguments[0].dispatchEvent(new Event('change',{bubbles:true}));", truongDanhMuc, danhMucHopLe.GetAttribute("value"));
         SetValue(_giaBan, giaBan);
-        SetValue(_tonKho, tonKho);
+        // Form sửa chỉ hiển thị tồn kho dạng readonly; số tồn được quản lý bằng luồng nhập kho riêng.
+        if (Driver.FindElements(_donViTinh).Any()) SetValue(_donViTinh, "cái");
+        if (Driver.FindElements(_nguongTonKho).Any()) SetValue(_nguongTonKho, "3");
+        var truongTonKho = Driver.FindElements(_tonKho).FirstOrDefault(phanTu => phanTu.Displayed);
+        if (truongTonKho is not null && !string.Equals(truongTonKho.GetAttribute("readonly"), "true", StringComparison.OrdinalIgnoreCase))
+        {
+            truongTonKho.Clear();
+            truongTonKho.SendKeys(tonKho);
+        }
         if (Driver.FindElements(By.Id("Description")).Any()) SetValue(By.Id("Description"), moTa);
     }
 
@@ -66,6 +77,9 @@ public sealed class AdminProductsPage : BasePage
 
     public bool TruongHopLe(string id) => (bool)((IJavaScriptExecutor)Driver).ExecuteScript("return document.getElementById(arguments[0]).checkValidity();", id)!;
     public void SetValueChoCaDuLieu(string id, string giaTri) => SetValue(By.Id(id), giaTri);
+    public string GetCellText(IWebElement dong, int zeroBasedIndex) => dong.FindElements(By.TagName("td")).ElementAt(zeroBasedIndex).Text.Trim();
+    // Form sửa hiển thị tồn kho bằng input readonly không gắn asp-for nên không có id Stock.
+    public bool TonKhoBiKhoa() => Driver.FindElements(_tonKhoChiDoc).Any(phanTu => phanTu.Displayed && phanTu.GetAttribute("readonly") is not null);
 
     public IWebElement? TimDongSanPham(string tenSanPham)
     {

@@ -22,7 +22,7 @@ public class DangKyTests : BaseTest
         _trangDangKy.Open();
         _trangDangKy.SetName($"Kiểm thử tự động {DateTime.Now:MMddHHmmss}");
         _trangDangKy.SetPhone($"09{DateTime.Now:HHmmssfff}"[..10]);
-        _trangDangKy.SetEmail($"kiemthu{DateTime.Now:MMddHHmmss}@example.invalid");
+        // Email là tùy chọn; bỏ trống để test không phụ thuộc dịch vụ gửi thư ngoài website.
         _trangDangKy.AnswerCaptchaAndSubmit();
         Assert.That(_trangDangKy.CurrentPath, Does.Contain("/dang-ky/cam-on"), $"Đăng ký hợp lệ không hoàn tất. URL={Driver.Url}; nội dung trang: {_trangDangKy.BodyText}");
         Assert.That(_trangDangKy.BodyText, Does.Contain("đăng ký" ).IgnoreCase);

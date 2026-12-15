@@ -18,14 +18,14 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore SauceDemo.Framework/SauceDemo.Framework.csproj
+        run: dotnet restore VuHo.Framework.slnx
 
       - name: Build
-        run: dotnet build SauceDemo.Framework/SauceDemo.Framework.csproj -c Release --no-restore
+        run: dotnet build VuHo.Framework.slnx -c Release --no-restore
 
       - name: Test
         run: >
-          dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj -c Release --no-build
+          dotnet test VuHo.Framework.slnx -c Release --no-build
           --logger "trx;LogFileName=results.trx" --results-directory TestResults
 
       - name: Upload reports
@@ -35,5 +35,5 @@ jobs:
           name: test-reports
           path: |
             TestResults/
-            SauceDemo.Framework/bin/Release/**/Screenshots/
-            SauceDemo.Framework/bin/Release/**/Logs/
+            **/bin/Release/**/Screenshots/
+            **/bin/Release/**/Logs/

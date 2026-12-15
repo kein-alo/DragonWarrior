@@ -1,6 +1,6 @@
 # Y6: so sánh thời gian chạy TUẦN TỰ (1 worker) vs SONG SONG (4 worker)
 Set-Location (Join-Path $PSScriptRoot '..')
-$proj = 'SauceDemo.Framework/SauceDemo.Framework.csproj'
+$proj = 'VuHo.Framework.slnx'
 New-Item -ItemType Directory -Force -Path Reports | Out-Null
 dotnet build $proj -c Release --nologo -v q
 if ($LASTEXITCODE -ne 0) { exit 1 }

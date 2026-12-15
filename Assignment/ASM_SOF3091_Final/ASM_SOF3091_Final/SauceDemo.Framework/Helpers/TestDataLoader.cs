@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace SauceDemo.Framework.Helpers;
+namespace ClbVo.Framework.Helpers;
 
 /// <summary>Đọc dữ liệu test từ thư mục Data (Y5 - Data-Driven).</summary>
 public static class TestDataLoader

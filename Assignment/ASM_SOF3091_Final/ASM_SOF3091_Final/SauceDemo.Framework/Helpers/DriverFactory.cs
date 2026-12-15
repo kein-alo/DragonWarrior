@@ -2,9 +2,9 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Chromium;
 using OpenQA.Selenium.Edge;
-using SauceDemo.Framework.Config;
+using ClbVo.Framework.Config;
 
-namespace SauceDemo.Framework.Helpers;
+namespace ClbVo.Framework.Helpers;
 
 /// <summary>Tạo WebDriver theo cấu hình. Tách riêng để BaseTest gọn và dễ mở rộng trình duyệt.</summary>
 public static class DriverFactory

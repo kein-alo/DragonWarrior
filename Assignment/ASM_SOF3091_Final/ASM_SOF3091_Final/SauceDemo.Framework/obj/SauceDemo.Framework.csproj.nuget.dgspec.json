@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj": {}
+    "d:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj": {}
   },
   "projects": {
-    "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj": {
+    "d:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
+        "projectUniqueName": "d:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
         "projectName": "SauceDemo.Framework",
-        "projectPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
+        "projectPath": "d:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\obj\\",
+        "outputPath": "d:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
