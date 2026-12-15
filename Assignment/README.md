@@ -1,6 +1,6 @@
 # CLB Vũ Hổ – Bộ kiểm thử giao diện tự động
 
-[![CI](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml)
+[![tests](https://github.com/kein-alo/DragonWarrior/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/kein-alo/DragonWarrior/actions/workflows/tests.yml)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
 ![NUnit](https://img.shields.io/badge/NUnit-4.3.2-22A559)
 ![Selenium](https://img.shields.io/badge/Selenium%20WebDriver-4.52.0-43B02A?logo=selenium&logoColor=white)
@@ -48,15 +48,15 @@ Trình duyệt hỗ trợ trong mã: **Chrome** (mặc định), Firefox, Edge.
 
 ```text
 DragonWarrior/                                  # kho Git
-├── .github/workflows/ci.yml                    # CI (GitHub chỉ đọc workflow ở gốc kho)
 └── Assignment/
     ├── README.md                               # file này
     └── ASM_SOF3091_Final/ASM_SOF3091_Final/    # thư mục gốc của dự án
+        ├── .github/workflows/tests.yml           # CI (tên hiển thị: tests)
         ├── .gitignore
-        ├── SauceDemo.Framework.slnx              # Solution
-        ├── SauceDemo.Framework.runsettings       # Biến môi trường test (tài khoản, headless)
-        └── SauceDemo.Framework/                  # Project test duy nhất
-            ├── SauceDemo.Framework.csproj
+        ├── VuHo.Framework.slnx              # Solution
+        ├── VuHo.Framework.runsettings       # Biến môi trường test (tài khoản, headless)
+        └── VuHo.Framework/                  # Project test duy nhất
+            ├── VuHo.Framework.csproj
             ├── appsettings.json                  # BaseUrl, Browser, TimeoutSeconds, Headless
             ├── Base/
             │   ├── BaseTest.cs                   # Mở/đóng trình duyệt, chụp ảnh, ghi nhận kết quả
@@ -87,7 +87,7 @@ DragonWarrior/                                  # kho Git
             └── TestResults/CLB_VuHo/             # (tự sinh khi chạy) báo cáo, ảnh, log
 ```
 
-> Tên project `SauceDemo.Framework` được giữ lại từ khung ban đầu; namespace trong mã là `ClbVo.Framework`.
+> Tên project là `VuHo.Framework`; namespace trong mã là `ClbVo.Framework`.
 
 ## 4. Cách chạy
 
@@ -150,9 +150,9 @@ Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa ch
    ```
 4. Chạy toàn bộ 20 ca kiểm thử:
    ```powershell
-   dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --settings SauceDemo.Framework.runsettings
+   dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
    ```
-5. Khi terminal dừng lại, mở thư mục `SauceDemo.Framework\TestResults\CLB_VuHo` và bấm đúp một file `BaoCao_*.html` để xem báo cáo.
+5. Khi terminal dừng lại, mở thư mục `VuHo.Framework\TestResults\CLB_VuHo` và bấm đúp một file `BaoCao_*.html` để xem báo cáo.
 
 **f) Khi đang chạy, bạn sẽ thấy gì?**
 
@@ -177,7 +177,7 @@ Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa ch
 |---|---|
 | Có ca **Failed** thì mã của mình sai à? | Chưa chắc. Mở ảnh `FAILED_…png` và cột "Lỗi" trong báo cáo để xem nguyên nhân. Lượt chạy gần nhất có 1 ca Failed do **website** trả trang lỗi, không phải do mã kiểm thử (xem [mục 5](#5-ảnh-minh-họa)) |
 | Chạy kiểm thử có làm hỏng website không? | Không xóa dữ liệu thật. Nhưng ca đăng ký tập thử và ca thêm thành viên **tạo bản ghi thử** (tên bắt đầu bằng `Kiểm thử`) và không tự xóa; hãy dọn định kỳ |
-| Cần tài khoản đăng nhập không? | Không cần tự tạo. Tài khoản kiểm thử đã được cấu hình sẵn trong `SauceDemo.Framework.runsettings` |
+| Cần tài khoản đăng nhập không? | Không cần tự tạo. Tài khoản kiểm thử đã được cấu hình sẵn trong `VuHo.Framework.runsettings` |
 | Chạy lại nhiều lần có sao không? | Không sao. Báo cáo được ghi đè, ảnh mới được thêm vào thư mục `Images` |
 | Chỉ muốn chạy một phần thì sao? | Xem các lệnh `--filter` ở [mục 4.4](#44-chạy-toàn-bộ-test) |
 | Không muốn thấy cửa sổ Chrome? | Xem chế độ headless ở [mục 4.5](#45-chạy-không-hiện-trình-duyệt-headless-hoặc-trên-linuxmacos) |
@@ -195,7 +195,7 @@ Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa ch
 
 ### 4.2. Lấy mã nguồn vào thư mục trống
 
-Tạo một thư mục trống rồi clone kho về, sau đó đi vào thư mục gốc của dự án (nơi có `SauceDemo.Framework.slnx`).
+Tạo một thư mục trống rồi clone kho về, sau đó đi vào thư mục gốc của dự án (nơi có `VuHo.Framework.slnx`).
 
 **Windows (PowerShell):**
 
@@ -214,19 +214,19 @@ git clone https://github.com/kein-alo/DragonWarrior.git
 cd DragonWarrior/Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final
 ```
 
-*(Nếu nhận mã dưới dạng file zip: giải nén vào thư mục trống rồi `cd` tới thư mục có file `SauceDemo.Framework.slnx`.)*
+*(Nếu nhận mã dưới dạng file zip: giải nén vào thư mục trống rồi `cd` tới thư mục có file `VuHo.Framework.slnx`.)*
 
 *(Tùy chọn)* Xóa kết quả build cũ nếu có sẵn để build lại từ đầu:
 
 ```powershell
-Remove-Item -Recurse -Force .vs, SauceDemo.Framework\bin, SauceDemo.Framework\obj -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force .vs, VuHo.Framework\bin, VuHo.Framework\obj -ErrorAction SilentlyContinue
 ```
 
 ```bash
-rm -rf .vs SauceDemo.Framework/bin SauceDemo.Framework/obj
+rm -rf .vs VuHo.Framework/bin VuHo.Framework/obj
 ```
 
-Từ đây, mọi lệnh chạy **tại thư mục gốc dự án vừa `cd` vào** (nơi có file `SauceDemo.Framework.slnx`).
+Từ đây, mọi lệnh chạy **tại thư mục gốc dự án vừa `cd` vào** (nơi có file `VuHo.Framework.slnx`).
 
 ### 4.3. Khôi phục gói và biên dịch
 
@@ -240,37 +240,37 @@ Kết quả mong đợi: `Build succeeded.` với `0 Error(s)`.
 ### 4.4. Chạy toàn bộ test
 
 ```bash
-dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --settings SauceDemo.Framework.runsettings
+dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
 ```
 
-- File `SauceDemo.Framework.runsettings` đã chứa tài khoản kiểm thử (`CLB_ADMIN_*`, `CLB_MEMBER_*`) và `CLB_HEADLESS=false`, nên **không cần đặt thêm biến nào**. Chrome sẽ hiện cửa sổ khi chạy.
+- File `VuHo.Framework.runsettings` đã chứa tài khoản kiểm thử (`CLB_ADMIN_*`, `CLB_MEMBER_*`) và `CLB_HEADLESS=false`, nên **không cần đặt thêm biến nào**. Chrome sẽ hiện cửa sổ khi chạy.
 - Tổng cộng **20 ca**. Mỗi ca mở một phiên Chrome mới; toàn bộ lượt chạy mất khoảng 3 phút (lượt gần nhất: 08:27 → 08:30).
-- Khi kết thúc, báo cáo được tạo trong `SauceDemo.Framework/TestResults/CLB_VuHo/` (xem [mục 10](#10-báo-cáo-đầu-ra)).
+- Khi kết thúc, báo cáo được tạo trong `VuHo.Framework/TestResults/CLB_VuHo/` (xem [mục 10](#10-báo-cáo-đầu-ra)).
 
 **Chạy một phần:**
 
 ```bash
 # Theo nhóm (Category): DangKy | DangNhapHopLe | DangNhapThatBai | DuLieuBien | TuyChon | AdminThemThanhVien | AdminQuanLySanPham
-dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --settings SauceDemo.Framework.runsettings --filter "TestCategory=DangKy"
+dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "TestCategory=DangKy"
 
 # Theo lớp test
-dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --settings SauceDemo.Framework.runsettings --filter "FullyQualifiedName~DangNhapTests"
+dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "FullyQualifiedName~DangNhapTests"
 
 # Một ca cụ thể
-dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --settings SauceDemo.Framework.runsettings --filter "Name=DN01_Admin_DungThongTin"
+dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "Name=DN01_Admin_DungThongTin"
 ```
 
-**Visual Studio:** mở `SauceDemo.Framework.slnx` → *Test* → *Configure Run Settings* → *Select Solution Wide Runsettings File* → chọn `SauceDemo.Framework.runsettings` → *Test Explorer* → *Run All Tests*.
+**Visual Studio:** mở `VuHo.Framework.slnx` → *Test* → *Configure Run Settings* → *Select Solution Wide Runsettings File* → chọn `VuHo.Framework.runsettings` → *Test Explorer* → *Run All Tests*.
 
 ### 4.5. Chạy không hiện trình duyệt (headless) hoặc trên Linux/macOS
 
-Biến môi trường trong file `.runsettings` được tiêm vào test host nên có thể ghi đè biến bạn đặt trong shell. Vì vậy, khi muốn đổi `CLB_HEADLESS`, hãy **bỏ tham số `--settings`** và đặt biến trong shell; tài khoản kiểm thử vẫn được `ConfigReader` tự đọc từ file `SauceDemo.Framework.runsettings` ở thư mục gốc.
+Biến môi trường trong file `.runsettings` được tiêm vào test host nên có thể ghi đè biến bạn đặt trong shell. Vì vậy, khi muốn đổi `CLB_HEADLESS`, hãy **bỏ tham số `--settings`** và đặt biến trong shell; tài khoản kiểm thử vẫn được `ConfigReader` tự đọc từ file `VuHo.Framework.runsettings` ở thư mục gốc.
 
 **Windows (PowerShell):**
 
 ```powershell
 $env:CLB_HEADLESS = "true"
-dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj
+dotnet test VuHo.Framework/VuHo.Framework.csproj
 ```
 
 **Linux/macOS:**
@@ -278,23 +278,58 @@ dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj
 ```bash
 export CLB_HEADLESS=true
 export CHROME_PATH="/usr/bin/google-chrome"   # đường dẫn Chrome thật trên máy bạn, để xuất PDF
-dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj
+dotnet test VuHo.Framework/VuHo.Framework.csproj
 ```
 
-Hoặc sửa thẳng `<CLB_HEADLESS>true</CLB_HEADLESS>` trong `SauceDemo.Framework.runsettings` rồi chạy lệnh ở [4.4](#44-chạy-toàn-bộ-test).
+Hoặc sửa thẳng `<CLB_HEADLESS>true</CLB_HEADLESS>` trong `VuHo.Framework.runsettings` rồi chạy lệnh ở [4.4](#44-chạy-toàn-bộ-test).
 
 > Bước xuất PDF chỉ tự tìm Chrome ở các thư mục cài đặt mặc định của **Windows**. Trên hệ điều hành khác, đặt `CHROME_PATH`; nếu không, PDF bị bỏ qua (có thông báo trên console) còn HTML, Excel và log vẫn được tạo.
 
 ### 4.6. Chạy tự động trên CI (GitHub Actions)
 
-Workflow `.github/workflows/ci.yml` (đặt ở **gốc kho** `DragonWarrior`, vì GitHub chỉ đọc workflow ở đó) chạy khi **push lên bất kỳ nhánh nào**, mở pull request hoặc bấm *Run workflow*: cài .NET 10, `restore`, `build`, chạy test bằng Chrome headless trong thư mục `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final` và đăng tải thư mục báo cáo thành artifact `bao-cao-kiem-thu`.
+Workflow `.github/workflows/tests.yml` (tên hiển thị `tests`) nằm trong **thư mục gốc dự án** `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/`, cùng chỗ với `VuHo.Framework.slnx`. GitHub chỉ đọc workflow ở **gốc kho Git**, nên thư mục này phải là gốc của kho thì CI mới chạy. Workflow chạy khi:
 
-**Xem kết quả CI:** vào tab **Actions** của kho → chọn lượt chạy mới nhất → cuối trang, mục *Artifacts*, tải `bao-cao-kiem-thu` để xem báo cáo.
+- **push lên bất kỳ nhánh nào**;
+- **pull request nhắm vào nhánh `main`**.
+
+Job `test` chạy trên `ubuntu-latest` với biến `HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình), gồm các bước theo thứ tự:
+
+| # | Bước | Lệnh / hành động |
+|---|---|---|
+| 1 | Checkout | `actions/checkout@v4` |
+| 2 | Cài .NET | `actions/setup-dotnet@v4`, phiên bản `10.0.x` |
+| 3 | Restore | `dotnet restore VuHo.Framework.slnx` |
+| 4 | Build | `dotnet build VuHo.Framework.slnx -c Release --no-restore` |
+| 5 | Test | `dotnet test VuHo.Framework.slnx -c Release --no-build --logger "trx;LogFileName=results.trx" --results-directory TestResults` |
+| 6 | Upload reports | `actions/upload-artifact@v4`, chạy **kể cả khi test lỗi** (`if: always()`) |
+
+Các lệnh ở bước 3–5 chạy tại thư mục gốc dự án (nơi có `VuHo.Framework.slnx`). Muốn chạy y hệt CI trên máy bạn:
+
+```bash
+dotnet restore VuHo.Framework.slnx
+dotnet build VuHo.Framework.slnx -c Release --no-restore
+HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
+  --logger "trx;LogFileName=results.trx" --results-directory TestResults
+```
+
+**Artifact `test-reports`** gồm các đường dẫn:
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `TestResults/` | Kết quả dạng TRX (`results.trx`) |
+| `**/bin/Release/**/Screenshots/` | Thư mục ảnh chụp màn hình (nếu có) |
+| `**/bin/Release/**/Logs/` | Thư mục nhật ký (nếu có) |
+
+> Thư mục `VuHo.Framework/TestResults/CLB_VuHo/` (báo cáo HTML/Excel/PDF, `Images/`, `LatestTestRun.log` ở [mục 10](#10-báo-cáo-đầu-ra)) **không nằm** trong danh sách đường dẫn tải lên ở trên.
+
+> Workflow không truyền `--settings`; tài khoản kiểm thử do `ConfigReader` tự tìm trong file `VuHo.Framework.runsettings` (xem [mục 9](#9-cấu-hình)).
+
+**Xem kết quả CI:** vào tab **Actions** của kho → chọn lượt chạy mới nhất → xem log từng bước; cuối trang, mục *Artifacts*, tải `test-reports` để lấy `results.trx` và các thư mục đính kèm.
 
 **Nếu CI không hiện hoặc huy hiệu bị vỡ**, kiểm tra theo thứ tự:
 
-1. File phải nằm đúng `DragonWarrior/.github/workflows/ci.yml` (gốc kho, không phải trong `Assignment`).
-2. Đã push lên GitHub chưa, và workflow có chạy cho nhánh bạn đang dùng không (bản hiện tại chạy cho mọi nhánh).
+1. File phải nằm ở `.github/workflows/tests.yml` **ngay gốc kho Git**. Nếu kho là `DragonWarrior` (chứa cả `Assignment/`), GitHub sẽ không thấy workflow nằm sâu bên trong; hãy chuyển thư mục `.github` lên gốc kho và thêm `working-directory` cho các bước, hoặc dùng thư mục dự án làm gốc kho.
+2. Đã push lên GitHub chưa. Workflow chạy cho **mọi nhánh khi push**, nhưng với **pull request** chỉ chạy khi nhắm vào `main`.
 3. Huy hiệu CI chỉ hiển thị trạng thái của **nhánh mặc định (`main`)**. Cho tới khi workflow được merge vào `main`, huy hiệu sẽ trống; hãy mở Pull Request từ nhánh của bạn vào `main` rồi merge.
 4. Kho **Private** sẽ làm ảnh huy hiệu không hiện trong README (GitHub không gửi thông tin đăng nhập cho ảnh nhúng). Khi đó hãy xem trạng thái ở tab Actions, hoặc chuyển kho sang Public sau khi đã gỡ mật khẩu khỏi `runsettings`.
 
@@ -302,33 +337,33 @@ Workflow `.github/workflows/ci.yml` (đặt ở **gốc kho** `DragonWarrior`, v
 
 ## 5. Ảnh minh họa
 
-Ảnh do chính framework chụp và lưu tại một đường dẫn duy nhất `SauceDemo.Framework/TestResults/CLB_VuHo/Images/` (lượt chạy ngày 08/12/2026); README dẫn thẳng tới các ảnh này.
+Ảnh do chính framework chụp và lưu tại một đường dẫn duy nhất `VuHo.Framework/TestResults/CLB_VuHo/Images/` (lượt chạy ngày 08/12/2026); README dẫn thẳng tới các ảnh này.
 
 **Đăng nhập Admin thành công (ca `DN01_Admin_DungThongTin`)** – chuyển vào khu vực `/admin`:
 
-![Dashboard Admin sau khi đăng nhập](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083000_595.png)
+![Dashboard Admin sau khi đăng nhập](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083000_595.png)
 
 **Đăng nhập sai mật khẩu (ca `DN03_SaiMatKhau`)** – ở lại trang đăng nhập, báo "Email hoặc mật khẩu không đúng.":
 
-![Đăng nhập sai mật khẩu](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083014_725.png)
+![Đăng nhập sai mật khẩu](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083014_725.png)
 
 **Đăng ký tập thử với CAPTCHA sai (ca `DangKyTapThu_CaptchaSai_BaoLoiMayChu`)** – máy chủ giữ form và báo "Kết quả phép tính không đúng.":
 
-![Đăng ký sai CAPTCHA](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_DangKyTapThu_CaptchaSai_BaoLoiMayChu_082922_814.png)
+![Đăng ký sai CAPTCHA](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_DangKyTapThu_CaptchaSai_BaoLoiMayChu_082922_814.png)
 
 **Thêm thành viên (ca `Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach`)** – thành viên mới xuất hiện trong danh sách khi tìm theo tên:
 
-![Danh sách thành viên sau khi thêm](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach_082917_467.png)
+![Danh sách thành viên sau khi thêm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach_082917_467.png)
 
 **Quản lý sản phẩm (ca `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong`)** – sau khi đưa vào thùng rác, sản phẩm thử không còn trong danh sách:
 
-![Quản lý sản phẩm sau khi xóa mềm](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_TaoSuaVaXoaMem_ThanhCong_082838_789.png)
+![Quản lý sản phẩm sau khi xóa mềm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_TaoSuaVaXoaMem_ThanhCong_082838_789.png)
 
 **Dữ liệu sai bị chặn tại form (ca `Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm`)** – giá âm `-1` và tên trống không được gửi lên server:
 
-![Form thêm sản phẩm với giá âm](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm_082805_636.png)
+![Form thêm sản phẩm với giá âm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm_082805_636.png)
 
-**Báo cáo tổng hợp** của mỗi lượt chạy (HTML, Excel, PDF), mở trực tiếp trên GitHub: [Đăng ký + Đăng nhập (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_DangKy_DangNhap.pdf) · [Quản trị sản phẩm (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_san_pham.pdf) · [Quản trị thành viên (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_thanh_vien.pdf) · [Phân quyền quản trị (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_Phan_quyen_quan_tri.pdf)
+**Báo cáo tổng hợp** của mỗi lượt chạy (HTML, Excel, PDF), mở trực tiếp trên GitHub: [Đăng ký + Đăng nhập (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_DangKy_DangNhap.pdf) · [Quản trị sản phẩm (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_san_pham.pdf) · [Quản trị thành viên (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_thanh_vien.pdf) · [Phân quyền quản trị (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Phan_quyen_quan_tri.pdf)
 
 **Kết quả lượt chạy gần nhất (08/12/2026 08:27–08:30): 20 ca – 19 Passed – 1 Failed.**
 Ca lỗi là `DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn`: sau khi gửi form hợp lệ, website trả trang "Rất tiếc, đã có lỗi xảy ra" (có mã tham chiếu) thay vì chuyển tới `/dang-ky/cam-on`. Đây là phản hồi lỗi từ phía website được ghi nhận đúng trong báo cáo.
@@ -567,11 +602,11 @@ Thứ tự ưu tiên: **biến môi trường** → **file `.runsettings`** (tì
 | `CLB_MEMBER_EMAIL`, `CLB_MEMBER_PASSWORD` | *(bắt buộc)* | Tài khoản Member của môi trường test |
 | `CHROME_PATH` | *(tự tìm trên Windows)* | Đường dẫn `chrome` để xuất PDF |
 
-> **Bảo mật:** `SauceDemo.Framework.runsettings` đang chứa tài khoản dạng văn bản thường. Chỉ dùng **tài khoản dành riêng cho kiểm thử**; nếu đưa mã lên kho công khai, hãy xóa các giá trị này khỏi file và đặt qua biến môi trường.
+> **Bảo mật:** `VuHo.Framework.runsettings` đang chứa tài khoản dạng văn bản thường. Chỉ dùng **tài khoản dành riêng cho kiểm thử**; nếu đưa mã lên kho công khai, hãy xóa các giá trị này khỏi file và đặt qua biến môi trường.
 
 ## 10. Báo cáo đầu ra
 
-Sau mỗi lượt chạy, thư mục `SauceDemo.Framework/TestResults/CLB_VuHo/` được tạo/ghi đè với:
+Sau mỗi lượt chạy, thư mục `VuHo.Framework/TestResults/CLB_VuHo/` được tạo/ghi đè với:
 
 | Tệp | Nội dung |
 |---|---|
@@ -592,7 +627,7 @@ Sau mỗi lượt chạy, thư mục `SauceDemo.Framework/TestResults/CLB_VuHo/`
 | `error NU1301 … api.nuget.org` khi `dotnet restore` | Không truy cập được NuGet (mạng, proxy, tường lửa) | Kiểm tra kết nối/proxy rồi chạy lại `dotnet restore` |
 | Báo SDK không hỗ trợ `net10.0` | Cài .NET SDK thấp hơn 10 | Cài .NET SDK 10.0, kiểm tra bằng `dotnet --version` |
 | Các ca đầu bị timeout / lỗi tải trang | Website trên `onrender.com` có thể đang ở trạng thái "ngủ" do lâu không truy cập | Mở <https://vuho123.onrender.com/> trên trình duyệt, chờ trang tải xong rồi chạy lại |
-| `Cần đặt CLB_ADMIN_EMAIL…` / `Thiếu CLB_MEMBER_EMAIL` | Biến tài khoản chưa được nạp | Chạy lệnh tại thư mục gốc có `SauceDemo.Framework.runsettings` (hoặc đặt biến môi trường) |
+| `Cần đặt CLB_ADMIN_EMAIL…` / `Thiếu CLB_MEMBER_EMAIL` | Biến tài khoản chưa được nạp | Chạy lệnh tại thư mục gốc có `VuHo.Framework.runsettings` (hoặc đặt biến môi trường) |
 | `session not created` / lệch phiên bản driver | Chrome quá cũ so với driver, hoặc Selenium Manager không tải được driver | Cập nhật Chrome, kiểm tra Internet |
 | Không có file `.pdf` trong `TestResults/CLB_VuHo/` | Không tìm thấy Chrome để in PDF (ngoài Windows) | Đặt `CHROME_PATH` trỏ tới Chrome; HTML/Excel vẫn được tạo bình thường |
 | Chạy trên máy chủ không có màn hình | Chrome không mở được cửa sổ | Dùng chế độ headless ở [mục 4.5](#45-chạy-không-hiện-trình-duyệt-headless-hoặc-trên-linuxmacos) |
