@@ -4,7 +4,7 @@ New-Item -ItemType Directory -Force -Path Reports | Out-Null
 $pass = 0
 1..3 | ForEach-Object {
   Write-Host "================ LAN CHAY $_/3 ================"
-  dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj `
+  dotnet test VuHo.Framework.slnx `
     --logger "trx;LogFileName=run$_.trx" `
     --logger "console;verbosity=normal" `
     --results-directory ./Reports | Tee-Object -FilePath "Reports/run$_.log"

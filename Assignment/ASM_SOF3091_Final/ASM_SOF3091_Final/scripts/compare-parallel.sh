@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Y6: so sánh thời gian chạy TUẦN TỰ (1 worker) vs SONG SONG (4 worker)
 cd "$(dirname "$0")/.."
-PROJ=SauceDemo.Framework/SauceDemo.Framework.csproj
+PROJ=VuHo.Framework.slnx
 dotnet build $PROJ -c Release --nologo -v q || exit 1
 
 run() {  # $1 = nhãn, $2 = số worker

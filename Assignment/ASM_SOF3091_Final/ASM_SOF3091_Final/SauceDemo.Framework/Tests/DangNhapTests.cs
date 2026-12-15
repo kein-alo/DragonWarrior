@@ -34,21 +34,27 @@ public class DangNhapTests : BaseTest
     }
 
     [TestCaseSource(nameof(Cases))]
-    [TestMetadata(Feature = "Đăng nhập", Steps = "Mở form đăng nhập; nhập email và mật khẩu theo bộ dữ liệu; gửi form", Expected = "Tài khoản hợp lệ vào đúng khu vực; dữ liệu sai/thiếu hiển thị validation phù hợp")]
+    [TestMetadata(Feature = "Đăng nhập", Steps = "Mở form; nhập dữ liệu theo ca; kiểm tra HTML validation hoặc phản hồi máy chủ và quyền truy cập sau xác thực", Expected = "Tài khoản đúng vào đúng khu vực (hoặc bước xác nhận chính sách); dữ liệu thiếu/sai không được xác thực")]
     public void KiemTraDangNhap(LoginCase caDangNhap, string emailDangNhap, string matKhauDangNhap)
     {
         Login.Open();
         Login.Login(emailDangNhap, matKhauDangNhap);
+        if (caDangNhap.CaseName == "DN05_ThieuMatKhau")
+        {
+            Assert.That(Login.CurrentPath, Does.Contain("/account/login"));
+            Assert.That(Login.GetFeedbackText(), Does.Contain(caDangNhap.ExpectedError), "Website phải báo thiếu mật khẩu sau khi gửi form.");
+            return;
+        }
+        if (caDangNhap.CaseName == "DN06_ThieuEmail")
+        {
+            Assert.That(Login.CurrentPath, Does.Contain("/account/login"));
+            Assert.That(Login.GetFeedbackText(), Does.Contain(caDangNhap.ExpectedError), "Website phải báo thiếu email sau khi gửi form.");
+            return;
+        }
         if (caDangNhap.CaseName == "DN07_EmailKhongHopLe")
         {
             Assert.That(Login.IsInputHopLe("Email"), Is.False);
             Assert.That(Login.CurrentPath, Does.Contain("/account/login"), "Email sai định dạng phải bị chặn tại form.");
-            return;
-        }
-        if (caDangNhap.CaseName == "DN05_ThieuMatKhau" || caDangNhap.CaseName == "DN06_ThieuEmail")
-        {
-            Assert.That(Login.CurrentPath, Does.Contain("/account/login"));
-            Assert.That(Login.GetFeedbackText(), Does.Contain(caDangNhap.ExpectedError));
             return;
         }
         if (string.IsNullOrEmpty(caDangNhap.ExpectedPath))
@@ -58,7 +64,11 @@ public class DangNhapTests : BaseTest
         }
         else
         {
-            Assert.That(Login.CurrentPath, Does.Contain(caDangNhap.ExpectedPath));
+            var duongDanChoPhep = caDangNhap.Account == "Member"
+                ? new[] { "/portal", "/dong-y-chinh-sach" }
+                : new[] { caDangNhap.ExpectedPath };
+            Assert.That(duongDanChoPhep.Any(duongDan => Login.CurrentPath.StartsWith(duongDan, StringComparison.OrdinalIgnoreCase)), Is.True,
+                $"Đăng nhập hợp lệ phải vào đúng khu vực hoặc bước chính sách bắt buộc. URL={Driver.Url}");
             Assert.That(Login.IsLoginFormVisible(), Is.False);
         }
     }

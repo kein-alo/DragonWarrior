@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "re4RTxf7qgk=",
+  "dgSpecHash": "pejqG7OhVks=",
   "success": true,
-  "projectFilePath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\SauceDemo.Framework.csproj",
+  "projectFilePath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Assignment\\ASM_SOF3091_Final\\ASM_SOF3091_Final\\SauceDemo.Framework\\VuHo.Framework.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\closedxml\\0.105.0\\closedxml.0.105.0.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\closedxml.parser\\2.0.0\\closedxml.parser.2.0.0.nupkg.sha512",

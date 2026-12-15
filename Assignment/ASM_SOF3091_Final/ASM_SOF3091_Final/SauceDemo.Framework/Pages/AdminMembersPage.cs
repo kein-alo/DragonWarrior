@@ -38,6 +38,24 @@ public class AdminMembersPage : BasePage
 
     public bool MemberExists(string hoTen) => Driver.FindElements(By.CssSelector(".admin-table tbody tr"))
         .Any(dongThanhVien => dongThanhVien.Text.Contains(hoTen, StringComparison.OrdinalIgnoreCase));
+    public bool DuaThanhVienVaoThungRac(string hoTen)
+    {
+        SearchMember(hoTen);
+        var dong = Driver.FindElements(By.CssSelector(".admin-table tbody tr"))
+            .FirstOrDefault(phanTu => phanTu.Text.Contains(hoTen, StringComparison.OrdinalIgnoreCase));
+        if (dong is null) return false;
+        var nutXoa = dong.FindElement(By.CssSelector("form[action*='/delete/'] button[type='submit']"));
+        ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'});", nutXoa);
+        nutXoa.Click();
+        var dongHo = System.Diagnostics.Stopwatch.StartNew();
+        while (dongHo.Elapsed < TimeSpan.FromSeconds(Settings.TimeoutSeconds))
+        {
+            try { _ = Driver.SwitchTo().Alert(); break; }
+            catch (NoAlertPresentException) { Thread.Sleep(100); }
+        }
+        Driver.SwitchTo().Alert().Accept();
+        return BodyText.Contains("Đã chuyển thành viên vào thùng rác", StringComparison.OrdinalIgnoreCase);
+    }
     public string BodyText => Driver.FindElement(By.TagName("body")).Text;
     public bool CreateFormVisible() => Driver.FindElements(By.Id("FullName")).Any(e => e.Displayed);
 }

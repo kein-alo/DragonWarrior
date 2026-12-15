@@ -26,7 +26,7 @@ public sealed class AdminQuanLySanPhamTests : BaseTest
 
     [Test]
     [Category("AdminQuanLySanPham")]
-    [TestMetadata(Feature = "Quản trị sản phẩm", Steps = "Đăng nhập Admin; tạo sản phẩm; tìm xác nhận; sửa tên, giá và tồn kho; xác nhận cập nhật; đưa sản phẩm vào thùng rác", Expected = "Sản phẩm được tạo và cập nhật đúng dữ liệu, sau đó bị ẩn khỏi danh sách do soft delete")]
+    [TestMetadata(Feature = "Quản trị sản phẩm", Steps = "Đăng nhập Admin; tạo sản phẩm; xác nhận tồn kho; sửa tên và giá; xác nhận tồn kho không đổi; đưa sản phẩm vào thùng rác", Expected = "Sản phẩm được tạo và cập nhật đúng dữ liệu, tồn kho không đổi khi sửa, sau đó bị ẩn khỏi danh sách do soft delete")]
     public void Admin_SanPham_TaoSuaVaXoaMem_ThanhCong()
     {
         Assert.That(Settings.AdminEmail, Is.Not.Empty, "Cần đặt CLB_ADMIN_EMAIL cho môi trường chạy test.");
@@ -38,40 +38,37 @@ public sealed class AdminQuanLySanPhamTests : BaseTest
 
         var tenGoc = $"SP kiểm thử {DateTime.Now:MMddHHmmssfff}";
         var tenDaSua = tenGoc + " đã sửa";
-        var daTao = false;
+        var daGuiYeuCauTao = false;
         var daXoaMem = false;
         try
         {
             _trangSanPham.MoDanhSachTuMenu();
             Assert.That(_trangSanPham.DuongDanHienTai, Does.Contain("/admin/products"), "Mục Sản phẩm trên menu phải mở đúng trang danh sách.");
 
-            // Dọn sản phẩm thử bị sót từ lần kiểm tra trước khi lỗi xảy ra giữa luồng.
-            _trangSanPham.TimSanPham("SP kiểm thử 1206203948251");
-            var sanPhamCu = _trangSanPham.TimDongSanPham("SP kiểm thử 1206203948251");
-            if (sanPhamCu is not null) _trangSanPham.DuaVaoThungRac(sanPhamCu);
-
             _trangSanPham.MoTaoMoi();
             Assert.That(_trangSanPham.FormTaoMoiHienThi, Is.True, "Admin cần nhìn thấy form tạo sản phẩm.");
             _trangSanPham.DienSanPham(tenGoc, "125000", "8", "Sản phẩm được tạo bởi kiểm thử tự động.");
             _trangSanPham.GuiBieuMau();
+            daGuiYeuCauTao = true;
             Assert.That(_trangSanPham.DuongDanHienTai, Does.Contain("/admin/products"));
             Assert.That(_trangSanPham.NoiDungTrang, Does.Contain("Đã thêm sản phẩm"));
-            daTao = true;
 
             _trangSanPham.TimSanPham(tenGoc);
             var dongSanPham = _trangSanPham.TimDongSanPham(tenGoc);
             Assert.That(dongSanPham, Is.Not.Null, "Sản phẩm mới phải xuất hiện khi tìm theo tên.");
+            Assert.That(_trangSanPham.GetCellText(dongSanPham!, 4), Is.EqualTo("8"), "Tồn đầu kỳ phải là 8 như dữ liệu tạo.");
             _trangSanPham.MoSuaSanPham(dongSanPham!);
             Assert.That(_trangSanPham.DuongDanHienTai, Does.Match(@"/admin/products/edit/\d+$"));
-            _trangSanPham.DienSanPham(tenDaSua, "150000", "12", "Thông tin đã được cập nhật bởi kiểm thử.");
+            Assert.That(_trangSanPham.TonKhoBiKhoa(), Is.True, "Website khóa chỉnh sửa tồn kho tại form sản phẩm; tồn kho quản lý qua nghiệp vụ kho.");
+            _trangSanPham.DienSanPham(tenDaSua, "150000", "8", "Thông tin đã được cập nhật bởi kiểm thử.");
             _trangSanPham.GuiBieuMau();
             Assert.That(_trangSanPham.NoiDungTrang, Does.Contain("Đã cập nhật sản phẩm"));
 
             _trangSanPham.TimSanPham(tenDaSua);
             var dongDaSua = _trangSanPham.TimDongSanPham(tenDaSua);
             Assert.That(dongDaSua, Is.Not.Null, "Sản phẩm sau sửa phải được tìm thấy theo tên mới.");
-            Assert.That(dongDaSua!.Text, Does.Contain("150.000").Or.Contain("150,000"), "Giá sau sửa phải là 150.000 đồng.");
-            Assert.That(dongDaSua.Text, Does.Contain("12"), "Tồn kho sau sửa phải là 12.");
+            Assert.That(_trangSanPham.GetCellText(dongDaSua!, 3), Does.Contain("150.000").Or.Contain("150,000"), "Giá sau sửa phải là 150.000 đồng.");
+            Assert.That(_trangSanPham.GetCellText(dongDaSua!, 4), Is.EqualTo("8"), "Sửa thông tin sản phẩm không được tự ý thay đổi tồn kho.");
 
             _trangSanPham.DuaVaoThungRac(dongDaSua);
             daXoaMem = true;
@@ -82,7 +79,7 @@ public sealed class AdminQuanLySanPhamTests : BaseTest
         finally
         {
             // Nếu ca lỗi giữa chừng sau khi tạo, thử chuyển dữ liệu kiểm thử vào thùng rác để tránh rác trong cửa hàng.
-            if (daTao && !daXoaMem)
+            if (daGuiYeuCauTao && !daXoaMem)
             {
                 try
                 {

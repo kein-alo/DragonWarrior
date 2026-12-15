@@ -1,6 +1,6 @@
 # CLB Vũ Hổ – Bộ kiểm thử giao diện tự động
 
-[![CI](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml/badge.svg)](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml)
+[![CI](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml/badge.svg?branch=kien)](https://github.com/kein-alo/DragonWarrior/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
 ![NUnit](https://img.shields.io/badge/NUnit-4.3.2-22A559)
 ![Selenium](https://img.shields.io/badge/Selenium%20WebDriver-4.52.0-43B02A?logo=selenium&logoColor=white)
@@ -90,6 +90,98 @@ DragonWarrior/                                  # kho Git
 > Tên project `SauceDemo.Framework` được giữ lại từ khung ban đầu; namespace trong mã là `ClbVo.Framework`.
 
 ## 4. Cách chạy
+
+### 4.0. Dành cho người mới bắt đầu (đọc phần này trước)
+
+Phần này viết cho người **chưa biết gì về dự án, lập trình hay kiểm thử**. Nếu bạn đã quen với .NET và Selenium, bỏ qua và đi thẳng tới [4.1](#41-yêu-cầu).
+
+**a) Dự án này làm gì, hiểu đơn giản?**
+
+Website CLB Võ thuật Vũ Hổ có nhiều chức năng: đăng nhập, đăng ký tập thử, quản lý thành viên, quản lý sản phẩm. Mỗi lần website được sửa, người kiểm thử phải mở trình duyệt và bấm thử từng chức năng để chắc chắn chúng còn chạy đúng. Việc này lặp đi lặp lại, mất thời gian và dễ sót.
+
+Dự án này giao việc đó cho một **"robot"**: nó tự mở Chrome, tự gõ chữ, tự bấm nút, đối chiếu với kết quả mong đợi, chụp ảnh màn hình rồi xuất báo cáo. Bạn chỉ cần chạy **một lệnh** và chờ khoảng 3 phút.
+
+```text
+Bạn chạy 1 lệnh  →  Robot mở Chrome, thao tác như người thật  →  So sánh với kết quả mong đợi  →  Báo cáo Passed / Failed + ảnh chụp
+```
+
+**b) Thuật ngữ cần biết**
+
+| Thuật ngữ | Giải thích dễ hiểu |
+|---|---|
+| **Kiểm thử tự động** | Dùng chương trình để kiểm tra phần mềm thay cho người bấm tay |
+| **Ca kiểm thử (test case)** | Một tình huống cụ thể cần kiểm tra, ví dụ "đăng nhập sai mật khẩu thì phải báo lỗi". Dự án có 20 ca |
+| **Positive / Negative** | Positive: dùng đúng, mong đợi thành công. Negative: dùng sai (nhập thiếu, sai quyền...), mong đợi bị chặn hoặc báo lỗi |
+| **Passed / Failed** | Passed: kết quả thực tế đúng như mong đợi. Failed: khác mong đợi |
+| **Selenium** | Thư viện giúp chương trình điều khiển trình duyệt như người thật |
+| **NUnit** | Khung viết và chạy các ca kiểm thử bằng C# |
+| **.NET SDK** | Bộ công cụ của Microsoft để biên dịch và chạy chương trình C#; lệnh `dotnet` đến từ đây |
+| **Terminal / PowerShell** | Cửa sổ gõ lệnh bằng chữ thay vì bấm chuột |
+| **Git, clone** | Git là công cụ lưu mã nguồn; *clone* là tải toàn bộ mã nguồn từ GitHub về máy |
+| **Headless** | Chạy trình duyệt ngầm, không hiện cửa sổ (dùng trên máy chủ) |
+| **CI (GitHub Actions)** | Dịch vụ của GitHub tự chạy kiểm thử mỗi khi có mã mới đẩy lên; kết quả hiện ở tab *Actions* và huy hiệu CI ở đầu trang |
+
+**c) Cài những gì trên máy (làm một lần)**
+
+| # | Phần mềm | Tải ở đâu | Kiểm tra đã cài đúng |
+|---|---|---|---|
+| 1 | Git | <https://git-scm.com/downloads> | Mở PowerShell, gõ `git --version` → in ra số phiên bản |
+| 2 | .NET SDK 10.0 | <https://dotnet.microsoft.com/download/dotnet/10.0> (chọn **SDK**, không chọn Runtime) | `dotnet --version` → in ra `10.x.x` |
+| 3 | Google Chrome | <https://www.google.com/chrome/> | Mở được Chrome |
+| 4 | *(Tùy chọn)* Visual Studio Code | <https://code.visualstudio.com/> | Dùng để đọc mã và mở báo cáo |
+
+Cài xong .NET SDK hoặc Git, hãy **đóng rồi mở lại PowerShell** để máy nhận lệnh mới. Gõ `dotnet --version` mà báo "không nhận ra lệnh" nghĩa là chưa cài hoặc chưa mở lại cửa sổ.
+
+**d) Cách mở PowerShell đúng thư mục (Windows)**
+
+Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa chỉ** phía trên → gõ `powershell` → nhấn **Enter**. Cửa sổ lệnh sẽ mở sẵn đúng thư mục đó.
+
+**e) Chạy nhanh trong 5 bước**
+
+1. Cài đủ 3 phần mềm đầu ở mục (c).
+2. Tạo thư mục trống, ví dụ `D:\clb-vuho-tests`, mở PowerShell tại đó (mục d) và tải mã nguồn:
+   ```powershell
+   git clone https://github.com/kein-alo/DragonWarrior.git
+   cd DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final
+   ```
+3. Tải các thư viện cần thiết (cần Internet, lần đầu mất vài phút):
+   ```powershell
+   dotnet restore
+   ```
+4. Chạy toàn bộ 20 ca kiểm thử:
+   ```powershell
+   dotnet test SauceDemo.Framework/SauceDemo.Framework.csproj --settings SauceDemo.Framework.runsettings
+   ```
+5. Khi terminal dừng lại, mở thư mục `SauceDemo.Framework\TestResults\CLB_VuHo` và bấm đúp một file `BaoCao_*.html` để xem báo cáo.
+
+**f) Khi đang chạy, bạn sẽ thấy gì?**
+
+- Cửa sổ Chrome **tự mở, tự gõ, tự đóng nhiều lần**. Đó là bình thường. Đừng bấm chuột hay gõ phím vào cửa sổ đó, vì sẽ làm ca đang chạy bị lỗi.
+- Mỗi ca mất khoảng 3–15 giây, cả lượt chạy khoảng 3 phút.
+- Lần đầu có thể chậm hơn vì website miễn phí trên `onrender.com` cần thời gian "thức dậy".
+
+**g) Đọc kết quả thế nào?**
+
+| Bạn thấy | Ý nghĩa |
+|---|---|
+| Terminal in tổng số ca **Passed** và **Failed** | Tổng kết cả lượt chạy; mong đợi tổng là 20 ca |
+| File `BaoCao_*.html` | Báo cáo trực quan: có bộ lọc Tất cả / Đạt / Lỗi, bấm vào ảnh nhỏ để phóng to |
+| File `BaoCao_*.xlsx` | Cùng nội dung ở dạng Excel |
+| File `BaoCao_*.pdf` | Bản in được, gửi cho người khác |
+| Thư mục `Images` | Ảnh chụp cuối mỗi ca: `PASSED_…` là đạt, `FAILED_…` là lỗi |
+| File `LatestTestRun.log` | Nhật ký chữ của lượt chạy mới nhất |
+
+**h) Câu hỏi thường gặp**
+
+| Câu hỏi | Trả lời |
+|---|---|
+| Có ca **Failed** thì mã của mình sai à? | Chưa chắc. Mở ảnh `FAILED_…png` và cột "Lỗi" trong báo cáo để xem nguyên nhân. Lượt chạy gần nhất có 1 ca Failed do **website** trả trang lỗi, không phải do mã kiểm thử (xem [mục 5](#5-ảnh-minh-họa)) |
+| Chạy kiểm thử có làm hỏng website không? | Không xóa dữ liệu thật. Nhưng ca đăng ký tập thử và ca thêm thành viên **tạo bản ghi thử** (tên bắt đầu bằng `Kiểm thử`) và không tự xóa; hãy dọn định kỳ |
+| Cần tài khoản đăng nhập không? | Không cần tự tạo. Tài khoản kiểm thử đã được cấu hình sẵn trong `SauceDemo.Framework.runsettings` |
+| Chạy lại nhiều lần có sao không? | Không sao. Báo cáo được ghi đè, ảnh mới được thêm vào thư mục `Images` |
+| Chỉ muốn chạy một phần thì sao? | Xem các lệnh `--filter` ở [mục 4.4](#44-chạy-toàn-bộ-test) |
+| Không muốn thấy cửa sổ Chrome? | Xem chế độ headless ở [mục 4.5](#45-chạy-không-hiện-trình-duyệt-headless-hoặc-trên-linuxmacos) |
+| Gặp lỗi lạ? | Tra bảng ở [mục 11](#11-xử-lý-sự-cố) |
 
 ### 4.1. Yêu cầu
 
@@ -195,7 +287,16 @@ Hoặc sửa thẳng `<CLB_HEADLESS>true</CLB_HEADLESS>` trong `SauceDemo.Framew
 
 ### 4.6. Chạy tự động trên CI (GitHub Actions)
 
-Workflow `.github/workflows/ci.yml` (đặt ở **gốc kho** `DragonWarrior`, vì GitHub chỉ đọc workflow ở đó) chạy khi push, mở pull request hoặc bấm *Run workflow*: cài .NET 10, `restore`, `build`, chạy test bằng Chrome headless trong thư mục `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final` và đăng tải thư mục báo cáo thành artifact `bao-cao-kiem-thu`.
+Workflow `.github/workflows/ci.yml` (đặt ở **gốc kho** `DragonWarrior`, vì GitHub chỉ đọc workflow ở đó) chạy khi **push lên bất kỳ nhánh nào**, mở pull request hoặc bấm *Run workflow*: cài .NET 10, `restore`, `build`, chạy test bằng Chrome headless trong thư mục `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final` và đăng tải thư mục báo cáo thành artifact `bao-cao-kiem-thu`.
+
+**Xem kết quả CI:** vào tab **Actions** của kho → chọn lượt chạy mới nhất → cuối trang, mục *Artifacts*, tải `bao-cao-kiem-thu` để xem báo cáo.
+
+**Nếu CI không hiện hoặc huy hiệu bị vỡ**, kiểm tra theo thứ tự:
+
+1. File phải nằm đúng `DragonWarrior/.github/workflows/ci.yml` (gốc kho, không phải trong `Assignment`).
+2. Đã push lên GitHub chưa, và workflow có chạy cho nhánh bạn đang dùng không (bản hiện tại chạy cho mọi nhánh).
+3. Huy hiệu CI chỉ hiển thị trạng thái của **nhánh mặc định (`main`)**. Cho tới khi workflow được merge vào `main`, huy hiệu sẽ trống; hãy mở Pull Request từ nhánh của bạn vào `main` rồi merge.
+4. Kho **Private** sẽ làm ảnh huy hiệu không hiện trong README (GitHub không gửi thông tin đăng nhập cho ảnh nhúng). Khi đó hãy xem trạng thái ở tab Actions, hoặc chuyển kho sang Public sau khi đã gỡ mật khẩu khỏi `runsettings`.
 
 > CI gọi website thật nên kết quả phụ thuộc vào website đang hoạt động; lượt chạy gần nhất có 1 ca lỗi do phía website (xem [mục 5](#5-ảnh-minh-họa)).
 
@@ -495,6 +596,9 @@ Sau mỗi lượt chạy, thư mục `SauceDemo.Framework/TestResults/CLB_VuHo/`
 | `session not created` / lệch phiên bản driver | Chrome quá cũ so với driver, hoặc Selenium Manager không tải được driver | Cập nhật Chrome, kiểm tra Internet |
 | Không có file `.pdf` trong `TestResults/CLB_VuHo/` | Không tìm thấy Chrome để in PDF (ngoài Windows) | Đặt `CHROME_PATH` trỏ tới Chrome; HTML/Excel vẫn được tạo bình thường |
 | Chạy trên máy chủ không có màn hình | Chrome không mở được cửa sổ | Dùng chế độ headless ở [mục 4.5](#45-chạy-không-hiện-trình-duyệt-headless-hoặc-trên-linuxmacos) |
+| Tab Actions không có workflow CI / huy hiệu CI trống hoặc vỡ | Workflow chưa ở `.github/workflows/` ở gốc kho; chưa push; chưa merge vào `main`; hoặc kho Private | Làm theo 4 điểm kiểm tra ở [mục 4.6](#46-chạy-tự-động-trên-ci-github-actions) |
+| `dotnet` / `git` báo "không nhận ra lệnh" | Chưa cài hoặc chưa mở lại PowerShell sau khi cài | Cài theo [mục 4.0](#40-dành-cho-người-mới-bắt-đầu-đọc-phần-này-trước), đóng rồi mở lại PowerShell |
+| Chrome đang chạy bỗng bị đóng hoặc ca lỗi bất thường | Bạn bấm chuột/gõ phím vào cửa sổ Chrome do robot điều khiển | Để yên cho tới khi chạy xong, hoặc dùng chế độ headless |
 | `DangKyTapThu_ThongTinHopLe_…` thất bại với "Rất tiếc, đã có lỗi xảy ra" | Máy chủ của website trả lỗi khi xử lý đăng ký hợp lệ | Xem mã tham chiếu trong báo cáo/ảnh `FAILED_…png` và báo cho bên vận hành website |
 
 ## 12. Thông tin dự án

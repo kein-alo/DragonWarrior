@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Category_Sequential_Parallel_Demo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bdc70fce66d517928ca97c7ee6e6f2678b7fe71")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a688a2d7a76ac1e0cf57faa3a13a6a2971dd178")]
 [assembly: System.Reflection.AssemblyProductAttribute("Category_Sequential_Parallel_Demo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Category_Sequential_Parallel_Demo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

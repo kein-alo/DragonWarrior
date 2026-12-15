@@ -171,3 +171,4 @@ D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assig
 D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\RBush.dll
 D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\SixLabors.Fonts.dll
 D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\System.IO.Packaging.dll
+D:\FPT Polytechnic\SOF3091 - Kiểm thử nâng cao cùng AI\DragonWarrior\Assignment\ASM_SOF3091_Final\ASM_SOF3091_Final\SauceDemo.Framework\bin\Debug\net10.0\Data\login_data.json

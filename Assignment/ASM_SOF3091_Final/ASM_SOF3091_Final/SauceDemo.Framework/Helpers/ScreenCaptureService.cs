@@ -5,12 +5,14 @@ namespace ClbVo.Framework.Helpers;
 /// <summary>Chụp ảnh trang cuối của từng ca, đặt tên theo trạng thái và trả về đường dẫn tương đối.</summary>
 public sealed class ScreenCaptureService
 {
+    private readonly string _thuMucBaoCao;
     private readonly string _thuMucAnh;
     private static long _mocThoiGianCuoi;
 
     public ScreenCaptureService(string thuMucBaoCao)
     {
-        _thuMucAnh = Path.Combine(thuMucBaoCao, "Images");
+        _thuMucBaoCao = thuMucBaoCao;
+        _thuMucAnh = Path.Combine(thuMucBaoCao, "Images", TestExecutionTracker.MaLuotChay);
     }
 
     public string Capture(ITakesScreenshot trinhDuyet, string trangThai, string tenCaTest)
@@ -35,8 +37,9 @@ public sealed class ScreenCaptureService
         var thoiDiem = new DateTime(mocTicks).ToString("HHmmss_fff");
         var tenTep = $"{trangThaiAnToan}_{tenAnToan}_{thoiDiem}.png";
         var duongDanTuyetDoi = Path.Combine(_thuMucAnh, tenTep);
+        using (new FileStream(duongDanTuyetDoi, FileMode.CreateNew, FileAccess.Write, FileShare.None)) { }
         trinhDuyet.GetScreenshot().SaveAsFile(duongDanTuyetDoi);
         TestContext.AddTestAttachment(duongDanTuyetDoi, $"Ảnh màn hình {trangThaiAnToan}");
-        return Path.Combine("Images", tenTep).Replace('\\', '/');
+        return Path.GetRelativePath(_thuMucBaoCao, duongDanTuyetDoi).Replace('\\', '/');
     }
 }

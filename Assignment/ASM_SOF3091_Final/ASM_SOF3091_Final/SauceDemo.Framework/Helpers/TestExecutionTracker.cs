@@ -23,13 +23,18 @@ public static class TestExecutionTracker
 {
     private static readonly ConcurrentDictionary<string, TestExecutionRecord> CacKetQua = new();
     public static DateTime ThoiDiemBatDau { get; private set; } = DateTime.Now;
+    public static string MaLuotChay { get; private set; } = TaoMaLuotChay();
 
     // Xóa dữ liệu lượt trước để Visual Studio chạy lại trong cùng testhost vẫn chỉ ghi kết quả mới.
     public static void BatDauLuotMoi()
     {
         CacKetQua.Clear();
         ThoiDiemBatDau = DateTime.Now;
+        MaLuotChay = TaoMaLuotChay();
     }
+
+    // Mốc thời gian kèm 6 ký tự ngẫu nhiên giữ tên gọn mà vẫn tránh trùng lượt chạy.
+    private static string TaoMaLuotChay() => $"{DateTime.Now:yyyyMMdd_HHmmss_fff}_{Guid.NewGuid():N}"[..26];
 
     public static void GhiNhan(TestExecutionRecord banGhi) => CacKetQua[banGhi.MaDuyNhat] = banGhi;
     public static IReadOnlyCollection<TestExecutionRecord> LayBanSaoKetQua() => CacKetQua.Values.ToArray();

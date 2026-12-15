@@ -45,7 +45,7 @@ public static class PdfReportGenerator
             if (tienTrinh.ExitCode != 0 || !File.Exists(tepPdfTam) || new FileInfo(tepPdfTam).Length < 1000)
                 throw new InvalidOperationException($"Chrome không tạo được PDF hợp lệ (mã thoát {tienTrinh.ExitCode}).");
 
-            File.Move(tepPdfTam, duongDanPdf, overwrite: true);
+            File.Move(tepPdfTam, duongDanPdf, overwrite: false);
         }
         finally
         {

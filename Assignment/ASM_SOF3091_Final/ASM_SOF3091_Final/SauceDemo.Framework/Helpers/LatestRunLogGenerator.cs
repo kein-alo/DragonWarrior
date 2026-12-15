@@ -4,10 +4,10 @@ using ClbVo.Framework.Config;
 
 namespace ClbVo.Framework.Helpers;
 
-/// <summary>Tạo nhật ký văn bản rõ ràng cho lượt kiểm thử gần nhất và ghi đè log cũ.</summary>
+/// <summary>Tạo nhật ký văn bản riêng cho từng lượt kiểm thử, không ghi đè lượt trước.</summary>
 public static class LatestRunLogGenerator
 {
-    public static string DuongDanLog => Path.Combine(ReportGenerator.ThuMucBaoCao, "LatestTestRun.log");
+    public static string DuongDanLog => Path.Combine(ReportGenerator.ThuMucBaoCao, $"TestRun_{TestExecutionTracker.MaLuotChay}.log");
 
     public static void Generate()
     {
@@ -58,12 +58,12 @@ public static class LatestRunLogGenerator
             }
         }
 
-        // Ghi file tạm rồi thay thế để không để lại log bị ghi dở nếu lượt chạy bị ngắt.
+        // Ghi file tạm duy nhất cho lượt này rồi đổi tên, không thay thế log của lần chạy trước.
         Directory.CreateDirectory(ReportGenerator.ThuMucBaoCao);
-        var duongDanTam = DuongDanLog + ".tmp";
+        var duongDanTam = DuongDanLog + ".tmp_" + Guid.NewGuid().ToString("N");
         File.WriteAllText(duongDanTam, noiDung.ToString(), new UTF8Encoding(false));
-        File.Move(duongDanTam, DuongDanLog, true);
-        TestContext.Progress.WriteLine($"Đã ghi log lượt chạy mới nhất: {DuongDanLog}");
+        File.Move(duongDanTam, DuongDanLog, false);
+        TestContext.Progress.WriteLine($"Đã ghi log lượt chạy: {DuongDanLog}");
     }
 
     private static bool TrangThaiLa(TestExecutionRecord ketQua, string trangThai) =>

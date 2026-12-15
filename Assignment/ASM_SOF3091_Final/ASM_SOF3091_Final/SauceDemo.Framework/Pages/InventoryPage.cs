@@ -1,7 +1,7 @@
 using OpenQA.Selenium;
-using SauceDemo.Framework.Config;
+using ClbVo.Framework.Config;
 
-namespace SauceDemo.Framework.Pages;
+namespace ClbVo.Framework.Pages;
 
 public class InventoryPage : BasePage
 {

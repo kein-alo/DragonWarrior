@@ -1,4 +1,4 @@
-namespace SauceDemo.Framework.Data;
+namespace ClbVo.Framework.Data;
 
 public class LoginTestData
 {
