@@ -1681,32 +1681,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Admin\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\baoan\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\Lab7_PhanC.csproj",
+      "projectUniqueName": "C:\\Users\\baoan\\Desktop\\FPT_CAO_DANG\\SOF3091\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\Lab7_PhanC.csproj",
       "projectName": "Lab7_PhanC",
-      "projectPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\Lab7_PhanC.csproj",
-      "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "D:\\FPT Polytechnic\\SOF3091 - Kiểm thử nâng cao cùng AI\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\obj\\",
+      "projectPath": "C:\\Users\\baoan\\Desktop\\FPT_CAO_DANG\\SOF3091\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\Lab7_PhanC.csproj",
+      "packagesPath": "C:\\Users\\baoan\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\baoan\\Desktop\\FPT_CAO_DANG\\SOF3091\\DragonWarrior\\Bài lab\\Lab 7\\Lab7_PhanC\\Lab7_PhanC\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\baoan\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -1778,7 +1770,11 @@
             "privateAssets": "all"
           }
         },
+<<<<<<< HEAD
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+=======
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+>>>>>>> 071d669a69c98ae1bd29b83000c9581701c6ff7d
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
