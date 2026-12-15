@@ -152,7 +152,7 @@ Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa ch
    ```powershell
    dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
    ```
-5. Khi terminal dừng lại, mở thư mục `VuHo.Framework\TestResults\CLB_VuHo` và bấm đúp một file `BaoCao_*.html` để xem báo cáo.
+5. Khi terminal dừng lại, mở thư mục `SauceDemo.Framework\TestResults\CLB_VuHo` và bấm đúp một file `BaoCao_*.html` để xem báo cáo.
 
 **f) Khi đang chạy, bạn sẽ thấy gì?**
 
@@ -245,7 +245,7 @@ dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runse
 
 - File `VuHo.Framework.runsettings` đã chứa tài khoản kiểm thử (`CLB_ADMIN_*`, `CLB_MEMBER_*`) và `CLB_HEADLESS=false`, nên **không cần đặt thêm biến nào**. Chrome sẽ hiện cửa sổ khi chạy.
 - Tổng cộng **20 ca**. Mỗi ca mở một phiên Chrome mới; toàn bộ lượt chạy mất khoảng 3 phút (lượt gần nhất: 08:27 → 08:30).
-- Khi kết thúc, báo cáo được tạo trong `VuHo.Framework/TestResults/CLB_VuHo/` (xem [mục 10](#10-báo-cáo-đầu-ra)).
+- Khi kết thúc, báo cáo được tạo trong `SauceDemo.Framework/TestResults/CLB_VuHo/` (xem [mục 10](#10-báo-cáo-đầu-ra)).
 
 **Chạy một phần:**
 
@@ -292,7 +292,7 @@ Workflow `.github/workflows/tests.yml` (tên hiển thị `tests`) đặt ở **
 - **push lên bất kỳ nhánh nào**;
 - **pull request nhắm vào nhánh `main`**.
 
-Job `test` chạy trên `ubuntu-latest` với biến `HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình). Vì solution nằm trong thư mục con, mọi bước `run` dùng `working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final`. Các bước theo thứ tự:
+Job `test` chạy trên `ubuntu-latest` với biến `CLB_HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình). Vì solution nằm trong thư mục con, mọi bước `run` dùng `working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final`. Các bước theo thứ tự:
 
 | # | Bước | Lệnh / hành động |
 |---|---|---|
@@ -308,7 +308,7 @@ Muốn chạy y hệt CI trên máy bạn (tại thư mục gốc dự án, nơi
 ```bash
 dotnet restore VuHo.Framework.slnx
 dotnet build VuHo.Framework.slnx -c Release --no-restore
-HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
+CLB_HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
   --logger "trx;LogFileName=results.trx" --results-directory TestResults
 ```
 
@@ -336,33 +336,33 @@ HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
 
 ## 5. Ảnh minh họa
 
-Ảnh do chính framework chụp và lưu tại một đường dẫn duy nhất `VuHo.Framework/TestResults/CLB_VuHo/Images/` (lượt chạy ngày 08/12/2026); README dẫn thẳng tới các ảnh này.
+Ảnh do chính framework chụp và lưu tại một đường dẫn duy nhất `SauceDemo.Framework/TestResults/CLB_VuHo/Images/` (lượt chạy ngày 08/12/2026); README dẫn thẳng tới các ảnh này.
 
 **Đăng nhập Admin thành công (ca `DN01_Admin_DungThongTin`)** – chuyển vào khu vực `/admin`:
 
-![Dashboard Admin sau khi đăng nhập](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083000_595.png)
+![Dashboard Admin sau khi đăng nhập](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083000_595.png)
 
 **Đăng nhập sai mật khẩu (ca `DN03_SaiMatKhau`)** – ở lại trang đăng nhập, báo "Email hoặc mật khẩu không đúng.":
 
-![Đăng nhập sai mật khẩu](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083014_725.png)
+![Đăng nhập sai mật khẩu](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083014_725.png)
 
 **Đăng ký tập thử với CAPTCHA sai (ca `DangKyTapThu_CaptchaSai_BaoLoiMayChu`)** – máy chủ giữ form và báo "Kết quả phép tính không đúng.":
 
-![Đăng ký sai CAPTCHA](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_DangKyTapThu_CaptchaSai_BaoLoiMayChu_082922_814.png)
+![Đăng ký sai CAPTCHA](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_DangKyTapThu_CaptchaSai_BaoLoiMayChu_082922_814.png)
 
 **Thêm thành viên (ca `Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach`)** – thành viên mới xuất hiện trong danh sách khi tìm theo tên:
 
-![Danh sách thành viên sau khi thêm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach_082917_467.png)
+![Danh sách thành viên sau khi thêm](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach_082917_467.png)
 
 **Quản lý sản phẩm (ca `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong`)** – sau khi đưa vào thùng rác, sản phẩm thử không còn trong danh sách:
 
-![Quản lý sản phẩm sau khi xóa mềm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_TaoSuaVaXoaMem_ThanhCong_082838_789.png)
+![Quản lý sản phẩm sau khi xóa mềm](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_TaoSuaVaXoaMem_ThanhCong_082838_789.png)
 
 **Dữ liệu sai bị chặn tại form (ca `Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm`)** – giá âm `-1` và tên trống không được gửi lên server:
 
-![Form thêm sản phẩm với giá âm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm_082805_636.png)
+![Form thêm sản phẩm với giá âm](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm_082805_636.png)
 
-**Báo cáo tổng hợp** của mỗi lượt chạy (HTML, Excel, PDF), mở trực tiếp trên GitHub: [Đăng ký + Đăng nhập (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_DangKy_DangNhap.pdf) · [Quản trị sản phẩm (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_san_pham.pdf) · [Quản trị thành viên (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_thanh_vien.pdf) · [Phân quyền quản trị (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Phan_quyen_quan_tri.pdf)
+**Báo cáo tổng hợp** của mỗi lượt chạy (HTML, Excel, PDF), mở trực tiếp trên GitHub: [Đăng ký + Đăng nhập (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_DangKy_DangNhap.pdf) · [Quản trị sản phẩm (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_san_pham.pdf) · [Quản trị thành viên (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_thanh_vien.pdf) · [Phân quyền quản trị (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/SauceDemo.Framework/TestResults/CLB_VuHo/BaoCao_Phan_quyen_quan_tri.pdf)
 
 **Kết quả lượt chạy gần nhất (08/12/2026 08:27–08:30): 20 ca – 19 Passed – 1 Failed.**
 Ca lỗi là `DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn`: sau khi gửi form hợp lệ, website trả trang "Rất tiếc, đã có lỗi xảy ra" (có mã tham chiếu) thay vì chuyển tới `/dang-ky/cam-on`. Đây là phản hồi lỗi từ phía website được ghi nhận đúng trong báo cáo.
@@ -605,7 +605,7 @@ Thứ tự ưu tiên: **biến môi trường** → **file `.runsettings`** (tì
 
 ## 10. Báo cáo đầu ra
 
-Sau mỗi lượt chạy, thư mục `VuHo.Framework/TestResults/CLB_VuHo/` được tạo/ghi đè với:
+Sau mỗi lượt chạy, thư mục `SauceDemo.Framework/TestResults/CLB_VuHo/` được tạo/ghi đè với:
 
 | Tệp | Nội dung |
 |---|---|
