@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HEADLESS: "true"          # Chrome headless trên máy ảo (không có màn hình)
+    defaults:
+      run:
+        # Solution nằm trong thư mục con của kho
+        working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +38,7 @@ jobs:
         with:
           name: test-reports
           path: |
-            TestResults/
+            Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/TestResults/
+            **/TestResults/CLB_VuHo/
             **/bin/Release/**/Screenshots/
             **/bin/Release/**/Logs/
