@@ -9,7 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      HEADLESS: "true"          # Chrome headless trên máy ảo (không có màn hình)
+      CLB_HEADLESS: "true"      # Chrome headless trên máy ảo (không có màn hình)
     defaults:
       run:
         # Solution nằm trong thư mục con của kho
