@@ -19,7 +19,8 @@
 9. [Cấu hình](#9-cấu-hình)
 10. [Báo cáo đầu ra](#10-báo-cáo-đầu-ra)
 11. [Xử lý sự cố](#11-xử-lý-sự-cố)
-12. [Thông tin dự án](#12-thông-tin-dự-án)
+12. [Ứng dụng AI trong quy trình kiểm thử](#12-ứng-dụng-ai-trong-quy-trình-kiểm-thử)
+13. [Thông tin dự án](#13-thông-tin-dự-án)
 
 ---
 
@@ -47,47 +48,55 @@ Trình duyệt hỗ trợ trong mã: **Chrome** (mặc định), Firefox, Edge.
 ## 3. Cấu trúc thư mục
 
 ```text
-DragonWarrior/                                  # kho Git
-├── .github/workflows/tests.yml                 # CI (GitHub chỉ đọc workflow ở gốc kho)
+DragonWarrior/                                       # kho Git
+├── .github/workflows/tests.yml                      # CI (GitHub chỉ đọc workflow ở gốc kho)
 └── Assignment/
-    ├── README.md                               # file này
-    └── ASM_SOF3091_Final/ASM_SOF3091_Final/    # thư mục gốc của dự án
-        ├── .gitignore
-        ├── VuHo.Framework.slnx              # Solution
-        ├── VuHo.Framework.runsettings       # Biến môi trường test (tài khoản, headless)
-        └── VuHo.Framework/                  # Project test duy nhất
-            ├── VuHo.Framework.csproj
-            ├── appsettings.json                  # BaseUrl, Browser, TimeoutSeconds, Headless
+    ├── README.md                                    # file này
+    ├── docs/
+    │   ├── images/                                  # ảnh minh họa dùng trong README
+    │   └── reports/BaoCao_TongHop_mau.pdf           # báo cáo mẫu của một lượt chạy
+    └── ASM_SOF3091_Final/ASM_SOF3091_Final/         # thư mục gốc của dự án
+        ├── .gitignore                               # bỏ qua bin/, obj/, .vs/, TestResults/, Reports/
+        ├── VuHo.Framework.slnx                      # Solution
+        ├── VuHo.Framework.runsettings               # Biến môi trường test (tài khoản, headless)
+        ├── scripts/                                 # Kịch bản .sh/.ps1 hỗ trợ (chạy 3 lần, so sánh song song...)
+        └── SauceDemo.Framework/                     # Thư mục project (tên cũ được giữ lại)
+            ├── VuHo.Framework.csproj                # Project test duy nhất
+            ├── AssemblyInfo.cs
+            ├── appsettings.json                     # BaseUrl, Browser, TimeoutSeconds, Headless
             ├── Base/
-            │   ├── BaseTest.cs                   # Mở/đóng trình duyệt, chụp ảnh, ghi nhận kết quả
-            │   └── TestRunSetup.cs               # [SetUpFixture]: xuất báo cáo sau khi chạy xong
+            │   ├── BaseTest.cs                      # Mở/đóng trình duyệt, chụp ảnh, ghi nhận kết quả
+            │   └── TestRunSetup.cs                  # [SetUpFixture]: xuất báo cáo sau khi chạy xong
             ├── Config/
-            │   ├── AppSettings.cs                # Mô hình cấu hình
-            │   └── ConfigReader.cs               # Đọc appsettings + biến môi trường + runsettings
-            ├── Pages/                            # Page Object
-            │   ├── BasePage.cs                   # Chờ phần tử, click, nhập liệu dùng chung
+            │   ├── AppSettings.cs                   # Mô hình cấu hình
+            │   └── ConfigReader.cs                  # Đọc appsettings + biến môi trường + runsettings
+            ├── Pages/                               # Page Object
+            │   ├── BasePage.cs                      # Chờ tường minh, click, nhập liệu dùng chung
             │   ├── LoginPage.cs
-            │   ├── RegistrationPage.cs           # Gồm giải CAPTCHA phép tính
+            │   ├── RegistrationPage.cs              # Gồm giải CAPTCHA phép tính
             │   ├── AdminMembersPage.cs
-            │   └── AdminProductsPage.cs
+            │   ├── AdminProductsPage.cs
+            │   └── InventoryPage / CartPage / CheckoutPage / Products .cs   # còn lại từ bài SauceDemo, không dùng
             ├── Tests/
-            │   ├── DangNhapTests.cs              # 8 ca (7 ca đọc từ JSON + 1 ca "ghi nhớ")
-            │   ├── DangKyTests.cs                # 6 ca
-            │   ├── AdminThemThanhVienTests.cs    # 3 ca
-            │   └── AdminQuanLySanPhamTests.cs    # 3 ca
+            │   ├── DangNhapTests.cs                 # 8 ca (7 ca đọc từ JSON + 1 ca "ghi nhớ")
+            │   ├── DangKyTests.cs                   # 6 ca
+            │   ├── AdminThemThanhVienTests.cs       # 3 ca
+            │   └── AdminQuanLySanPhamTests.cs       # 3 ca
             ├── TestData/
-            │   └── auth_test_cases.json          # Dữ liệu cho các ca đăng nhập
+            │   └── auth_test_cases.json             # Dữ liệu cho các ca đăng nhập
+            ├── Data/                                # login_data.json, LoginTestData.cs: còn lại từ bài SauceDemo, không dùng
             ├── Helpers/
-            │   ├── TestMetadataAttribute.cs      # Gắn tính năng / bước / kết quả mong đợi lên test
-            │   ├── TestExecutionTracker.cs       # Gom kết quả an toàn khi chạy song song
-            │   ├── ScreenCaptureService.cs       # Chụp ảnh PASSED_/FAILED_<tên ca>_<giờ>.png
-            │   ├── ReportGenerator.cs            # Xuất HTML + Excel theo nhóm tính năng
-            │   ├── PdfReportGenerator.cs         # HTML → PDF bằng Chrome headless
-            │   └── LatestRunLogGenerator.cs      # Ghi LatestTestRun.log
-            └── TestResults/CLB_VuHo/             # (tự sinh khi chạy) báo cáo, ảnh, log
+            │   ├── TestMetadataAttribute.cs         # Gắn tính năng / bước / kết quả mong đợi lên test
+            │   ├── TestExecutionTracker.cs          # Gom kết quả an toàn, cấp mã cho mỗi lượt chạy
+            │   ├── ScreenCaptureService.cs          # Chụp ảnh PASSED_/FAILED_<tên ca>_<giờ>.png
+            │   ├── ReportGenerator.cs               # Xuất HTML + Excel theo nhóm tính năng và bản tổng hợp
+            │   ├── PdfReportGenerator.cs            # HTML → PDF bằng Chrome headless
+            │   ├── LatestRunLogGenerator.cs         # Ghi TestRun_<mã lượt>.log
+            │   └── DriverFactory.cs / TestDataLoader.cs   # còn lại từ bài SauceDemo, không dùng
+            └── TestResults/CLB_VuHo/                # (tự sinh khi chạy) báo cáo, ảnh, log
 ```
 
-> Tên project là `VuHo.Framework`; namespace trong mã là `ClbVo.Framework`.
+> Thư mục project vẫn tên `SauceDemo.Framework` (giữ lại từ bài trước); solution, file `.csproj`, `.runsettings` và assembly tên `VuHo.Framework`; namespace trong mã là `ClbVo.Framework`.
 
 ## 4. Cách chạy
 
@@ -150,9 +159,9 @@ Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa ch
    ```
 4. Chạy toàn bộ 20 ca kiểm thử:
    ```powershell
-   dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
+   dotnet test SauceDemo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
    ```
-5. Khi terminal dừng lại, mở thư mục `VuHo.Framework\TestResults\CLB_VuHo` và bấm đúp một file `BaoCao_*.html` để xem báo cáo.
+5. Khi terminal dừng lại, mở thư mục `SauceDemo.Framework\TestResults\CLB_VuHo` và bấm đúp file `BaoCao_TongHop_<mã lượt>.html` (báo cáo tổng hợp 20 ca) để xem kết quả.
 
 **f) Khi đang chạy, bạn sẽ thấy gì?**
 
@@ -165,20 +174,20 @@ Mở thư mục cần dùng trong File Explorer → bấm vào **thanh địa ch
 | Bạn thấy | Ý nghĩa |
 |---|---|
 | Terminal in tổng số ca **Passed** và **Failed** | Tổng kết cả lượt chạy; mong đợi tổng là 20 ca |
-| File `BaoCao_*.html` | Báo cáo trực quan: có bộ lọc Tất cả / Đạt / Lỗi, bấm vào ảnh nhỏ để phóng to |
-| File `BaoCao_*.xlsx` | Cùng nội dung ở dạng Excel |
-| File `BaoCao_*.pdf` | Bản in được, gửi cho người khác |
-| Thư mục `Images` | Ảnh chụp cuối mỗi ca: `PASSED_…` là đạt, `FAILED_…` là lỗi |
-| File `LatestTestRun.log` | Nhật ký chữ của lượt chạy mới nhất |
+| File `BaoCao_TongHop_<mã lượt>.html` | Báo cáo tổng hợp 20 ca: có bộ lọc Tất cả / Đạt / Lỗi, bấm vào ảnh nhỏ để phóng to (mỗi nhóm tính năng còn có báo cáo riêng `BaoCao_<nhóm>_<mã lượt>.html`) |
+| File `.xlsx` cùng tên | Cùng nội dung ở dạng Excel |
+| File `.pdf` cùng tên | Bản in được, gửi cho người khác |
+| Thư mục `Images/<mã lượt>/` | Ảnh chụp cuối mỗi ca: `PASSED_…` là đạt, `FAILED_…` là lỗi |
+| File `TestRun_<mã lượt>.log` | Nhật ký chữ của lượt chạy đó |
 
 **h) Câu hỏi thường gặp**
 
 | Câu hỏi | Trả lời |
 |---|---|
-| Có ca **Failed** thì mã của mình sai à? | Chưa chắc. Mở ảnh `FAILED_…png` và cột "Lỗi" trong báo cáo để xem nguyên nhân. Lượt chạy gần nhất có 1 ca Failed do **website** trả trang lỗi, không phải do mã kiểm thử (xem [mục 5](#5-ảnh-minh-họa)) |
-| Chạy kiểm thử có làm hỏng website không? | Không xóa dữ liệu thật. Nhưng ca đăng ký tập thử và ca thêm thành viên **tạo bản ghi thử** (tên bắt đầu bằng `Kiểm thử`) và không tự xóa; hãy dọn định kỳ |
+| Có ca **Failed** thì mã của mình sai à? | Chưa chắc. Mở ảnh `FAILED_…png` và cột "Lỗi" trong báo cáo để xem nguyên nhân: có thể do **website** (ví dụ máy chủ trả trang "Rất tiếc, đã có lỗi xảy ra") hoặc do mã kiểm thử. Lượt chạy gần nhất (15/12/2026) đạt 20/20 (xem [mục 5](#5-ảnh-minh-họa)) |
+| Chạy kiểm thử có làm hỏng website không? | Không xóa dữ liệu thật. Ca thêm thành viên và ca sản phẩm tự đưa bản ghi thử vào thùng rác sau khi kiểm tra; riêng ca đăng ký tập thử **vẫn tạo một bản đăng ký** (mã dạng `VH-xxxxxx`) và không tự xóa, nên hãy dọn định kỳ |
 | Cần tài khoản đăng nhập không? | Không cần tự tạo. Tài khoản kiểm thử đã được cấu hình sẵn trong `VuHo.Framework.runsettings` |
-| Chạy lại nhiều lần có sao không? | Không sao. Báo cáo được ghi đè, ảnh mới được thêm vào thư mục `Images` |
+| Chạy lại nhiều lần có sao không? | Không sao. Mỗi lượt tạo bộ báo cáo, log và thư mục ảnh riêng theo mã lượt chạy, không ghi đè lượt trước |
 | Chỉ muốn chạy một phần thì sao? | Xem các lệnh `--filter` ở [mục 4.4](#44-chạy-toàn-bộ-test) |
 | Không muốn thấy cửa sổ Chrome? | Xem chế độ headless ở [mục 4.5](#45-chạy-không-hiện-trình-duyệt-headless-hoặc-trên-linuxmacos) |
 | Gặp lỗi lạ? | Tra bảng ở [mục 11](#11-xử-lý-sự-cố) |
@@ -219,11 +228,11 @@ cd DragonWarrior/Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final
 *(Tùy chọn)* Xóa kết quả build cũ nếu có sẵn để build lại từ đầu:
 
 ```powershell
-Remove-Item -Recurse -Force .vs, VuHo.Framework\bin, VuHo.Framework\obj -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force .vs, SauceDemo.Framework\bin, SauceDemo.Framework\obj -ErrorAction SilentlyContinue
 ```
 
 ```bash
-rm -rf .vs VuHo.Framework/bin VuHo.Framework/obj
+rm -rf .vs SauceDemo.Framework/bin SauceDemo.Framework/obj
 ```
 
 Từ đây, mọi lệnh chạy **tại thư mục gốc dự án vừa `cd` vào** (nơi có file `VuHo.Framework.slnx`).
@@ -240,24 +249,24 @@ Kết quả mong đợi: `Build succeeded.` với `0 Error(s)`.
 ### 4.4. Chạy toàn bộ test
 
 ```bash
-dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
+dotnet test SauceDemo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings
 ```
 
 - File `VuHo.Framework.runsettings` đã chứa tài khoản kiểm thử (`CLB_ADMIN_*`, `CLB_MEMBER_*`) và `CLB_HEADLESS=false`, nên **không cần đặt thêm biến nào**. Chrome sẽ hiện cửa sổ khi chạy.
-- Tổng cộng **20 ca**. Mỗi ca mở một phiên Chrome mới; toàn bộ lượt chạy mất khoảng 3 phút (lượt gần nhất: 08:27 → 08:30).
-- Khi kết thúc, báo cáo được tạo trong `VuHo.Framework/TestResults/CLB_VuHo/` (xem [mục 10](#10-báo-cáo-đầu-ra)).
+- Tổng cộng **20 ca**. Mỗi ca mở một phiên Chrome mới; toàn bộ lượt chạy mất khoảng 3 phút (lượt gần nhất: 15/12/2026, 07:43 → 07:46).
+- Khi kết thúc, báo cáo được tạo trong `SauceDemo.Framework/TestResults/CLB_VuHo/` (xem [mục 10](#10-báo-cáo-đầu-ra)).
 
 **Chạy một phần:**
 
 ```bash
 # Theo nhóm (Category): DangKy | DangNhapHopLe | DangNhapThatBai | DuLieuBien | TuyChon | AdminThemThanhVien | AdminQuanLySanPham
-dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "TestCategory=DangKy"
+dotnet test SauceDemo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "TestCategory=DangKy"
 
 # Theo lớp test
-dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "FullyQualifiedName~DangNhapTests"
+dotnet test SauceDemo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "FullyQualifiedName~DangNhapTests"
 
 # Một ca cụ thể
-dotnet test VuHo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "Name=DN01_Admin_DungThongTin"
+dotnet test SauceDemo.Framework/VuHo.Framework.csproj --settings VuHo.Framework.runsettings --filter "Name=DN01_Admin_DungThongTin"
 ```
 
 **Visual Studio:** mở `VuHo.Framework.slnx` → *Test* → *Configure Run Settings* → *Select Solution Wide Runsettings File* → chọn `VuHo.Framework.runsettings` → *Test Explorer* → *Run All Tests*.
@@ -270,7 +279,7 @@ Biến môi trường trong file `.runsettings` được tiêm vào test host n�
 
 ```powershell
 $env:CLB_HEADLESS = "true"
-dotnet test VuHo.Framework/VuHo.Framework.csproj
+dotnet test SauceDemo.Framework/VuHo.Framework.csproj
 ```
 
 **Linux/macOS:**
@@ -278,7 +287,7 @@ dotnet test VuHo.Framework/VuHo.Framework.csproj
 ```bash
 export CLB_HEADLESS=true
 export CHROME_PATH="/usr/bin/google-chrome"   # đường dẫn Chrome thật trên máy bạn, để xuất PDF
-dotnet test VuHo.Framework/VuHo.Framework.csproj
+dotnet test SauceDemo.Framework/VuHo.Framework.csproj
 ```
 
 Hoặc sửa thẳng `<CLB_HEADLESS>true</CLB_HEADLESS>` trong `VuHo.Framework.runsettings` rồi chạy lệnh ở [4.4](#44-chạy-toàn-bộ-test).
@@ -292,7 +301,7 @@ Workflow `.github/workflows/tests.yml` (tên hiển thị `tests`) đặt ở **
 - **push lên bất kỳ nhánh nào**;
 - **pull request nhắm vào nhánh `main`**.
 
-Job `test` chạy trên `ubuntu-latest` với biến `HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình). Vì solution nằm trong thư mục con, mọi bước `run` dùng `working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final`. Các bước theo thứ tự:
+Job `test` chạy trên `ubuntu-latest` với biến môi trường `CLB_HEADLESS=true` (Chrome chạy ngầm vì máy ảo không có màn hình; mã chỉ đọc đúng tên `CLB_HEADLESS`, các tên khác như `HEADLESS` bị bỏ qua). Vì solution nằm trong thư mục con, mọi bước `run` dùng `working-directory: Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final`. Các bước theo thứ tự:
 
 | # | Bước | Lệnh / hành động |
 |---|---|---|
@@ -308,7 +317,7 @@ Muốn chạy y hệt CI trên máy bạn (tại thư mục gốc dự án, nơi
 ```bash
 dotnet restore VuHo.Framework.slnx
 dotnet build VuHo.Framework.slnx -c Release --no-restore
-HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
+CLB_HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
   --logger "trx;LogFileName=results.trx" --results-directory TestResults
 ```
 
@@ -317,7 +326,7 @@ HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
 | Đường dẫn | Nội dung |
 |---|---|
 | `Assignment/ASM_SOF3091_Final/ASM_SOF3091_Final/TestResults/` | Kết quả dạng TRX (`results.trx`) |
-| `**/TestResults/CLB_VuHo/` | Báo cáo HTML/Excel/PDF, `Images/`, `LatestTestRun.log` ([mục 10](#10-báo-cáo-đầu-ra)) |
+| `**/TestResults/CLB_VuHo/` | Báo cáo HTML/Excel/PDF, `Images/`, `TestRun_<mã lượt>.log` ([mục 10](#10-báo-cáo-đầu-ra)) |
 | `**/bin/Release/**/Screenshots/` | Thư mục ảnh chụp màn hình (nếu có) |
 | `**/bin/Release/**/Logs/` | Thư mục nhật ký (nếu có) |
 
@@ -332,40 +341,57 @@ HEADLESS=true dotnet test VuHo.Framework.slnx -c Release --no-build \
 3. Huy hiệu CI chỉ hiển thị trạng thái của **nhánh mặc định (`main`)**. Cho tới khi workflow được merge vào `main`, huy hiệu sẽ trống; hãy mở Pull Request từ nhánh của bạn vào `main` rồi merge.
 4. Kho **Private** sẽ làm ảnh huy hiệu không hiện trong README (GitHub không gửi thông tin đăng nhập cho ảnh nhúng). Khi đó hãy xem trạng thái ở tab Actions, hoặc chuyển kho sang Public sau khi đã gỡ mật khẩu khỏi `runsettings`.
 
-> CI gọi website thật nên kết quả phụ thuộc vào website đang hoạt động; lượt chạy gần nhất có 1 ca lỗi do phía website (xem [mục 5](#5-ảnh-minh-họa)).
+> CI gọi website thật nên kết quả phụ thuộc vào website đang hoạt động (website miễn phí có thể "ngủ" nên lượt đầu dễ chậm hoặc lỗi). Kết quả chạy trên máy bạn gần nhất: 20/20 Passed (xem [mục 5](#5-ảnh-minh-họa)).
 
 ## 5. Ảnh minh họa
 
-Ảnh do chính framework chụp và lưu tại một đường dẫn duy nhất `VuHo.Framework/TestResults/CLB_VuHo/Images/` (lượt chạy ngày 08/12/2026); README dẫn thẳng tới các ảnh này.
+Ảnh do chính framework chụp ở cuối mỗi ca (lượt chạy 15/12/2026) và được lưu trong `docs/images/` để README luôn hiển thị được, vì thư mục `TestResults/` không được đưa lên Git.
 
 **Đăng nhập Admin thành công (ca `DN01_Admin_DungThongTin`)** – chuyển vào khu vực `/admin`:
 
-![Dashboard Admin sau khi đăng nhập](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083000_595.png)
+![Dashboard Admin sau khi đăng nhập](docs/images/01-dang-nhap-admin-dashboard.png)
 
 **Đăng nhập sai mật khẩu (ca `DN03_SaiMatKhau`)** – ở lại trang đăng nhập, báo "Email hoặc mật khẩu không đúng.":
 
-![Đăng nhập sai mật khẩu](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_KiemTraDangNhap_083014_725.png)
+![Đăng nhập sai mật khẩu](docs/images/02-dang-nhap-sai-mat-khau.png)
+
+**Đăng nhập thiếu mật khẩu (ca `DN05_ThieuMatKhau`)** – website báo "Vui lòng nhập mật khẩu":
+
+![Đăng nhập thiếu mật khẩu](docs/images/03-dang-nhap-thieu-mat-khau.png)
+
+**Đăng ký tập thử thành công (ca `DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn`)** – trang cảm ơn kèm mã đăng ký:
+
+![Đăng ký tập thử thành công](docs/images/04-dang-ky-thanh-cong.png)
 
 **Đăng ký tập thử với CAPTCHA sai (ca `DangKyTapThu_CaptchaSai_BaoLoiMayChu`)** – máy chủ giữ form và báo "Kết quả phép tính không đúng.":
 
-![Đăng ký sai CAPTCHA](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_DangKyTapThu_CaptchaSai_BaoLoiMayChu_082922_814.png)
+![Đăng ký sai CAPTCHA](docs/images/05-dang-ky-sai-captcha.png)
 
 **Thêm thành viên (ca `Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach`)** – thành viên mới xuất hiện trong danh sách khi tìm theo tên:
 
-![Danh sách thành viên sau khi thêm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach_082917_467.png)
+![Danh sách thành viên sau khi thêm](docs/images/06-them-thanh-vien.png)
+
+**Phân quyền (ca `Admin_TaiKhoanMember_KhongMoDuocTrangQuanLyThanhVien`)** – tài khoản Member bị "Truy cập bị từ chối":
+
+![Member bị từ chối truy cập trang quản trị](docs/images/07-member-bi-tu-choi-truy-cap.png)
 
 **Quản lý sản phẩm (ca `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong`)** – sau khi đưa vào thùng rác, sản phẩm thử không còn trong danh sách:
 
-![Quản lý sản phẩm sau khi xóa mềm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_TaoSuaVaXoaMem_ThanhCong_082838_789.png)
+![Quản lý sản phẩm sau khi xóa mềm](docs/images/08-quan-ly-san-pham.png)
 
 **Dữ liệu sai bị chặn tại form (ca `Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm`)** – giá âm `-1` và tên trống không được gửi lên server:
 
-![Form thêm sản phẩm với giá âm](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/Images/PASSED_Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm_082805_636.png)
+![Form thêm sản phẩm với giá âm](docs/images/09-du-lieu-sai-bi-chan.png)
 
-**Báo cáo tổng hợp** của mỗi lượt chạy (HTML, Excel, PDF), mở trực tiếp trên GitHub: [Đăng ký + Đăng nhập (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_DangKy_DangNhap.pdf) · [Quản trị sản phẩm (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_san_pham.pdf) · [Quản trị thành viên (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Quan_tri_thanh_vien.pdf) · [Phân quyền quản trị (PDF)](ASM_SOF3091_Final/ASM_SOF3091_Final/VuHo.Framework/TestResults/CLB_VuHo/BaoCao_Phan_quyen_quan_tri.pdf)
+**Báo cáo tổng hợp** (`BaoCao_TongHop_<mã lượt>`) – 20 ca, 20 Passed, tỷ lệ 100%:
 
-**Kết quả lượt chạy gần nhất (08/12/2026 08:27–08:30): 20 ca – 19 Passed – 1 Failed.**
-Ca lỗi là `DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn`: sau khi gửi form hợp lệ, website trả trang "Rất tiếc, đã có lỗi xảy ra" (có mã tham chiếu) thay vì chuyển tới `/dang-ky/cam-on`. Đây là phản hồi lỗi từ phía website được ghi nhận đúng trong báo cáo.
+![Báo cáo tổng hợp](docs/images/10-bao-cao-tong-hop.png)
+
+**Bảng kết quả chi tiết trong báo cáo** – mỗi ca có bước thực hiện, kết quả mong đợi/thực tế, trạng thái, thời lượng và ảnh chụp. Xem bản PDF đầy đủ: [BaoCao_TongHop_mau.pdf](docs/reports/BaoCao_TongHop_mau.pdf).
+
+![Bảng kết quả chi tiết](docs/images/11-bang-ket-qua-chi-tiet.png)
+
+**Kết quả lượt chạy gần nhất (15/12/2026, 07:43:29 → 07:46:45): 20 ca – 20 Passed – 0 Failed.** Máy chạy: Windows 10 (10.0.19045), .NET 10.0.15, Chrome.
 
 ## 6. Danh mục ca kiểm thử
 
@@ -388,12 +414,12 @@ Ca lỗi là `DangKyTapThu_ThongTinHopLe_ChuyenDenTrangCamOn`: sau khi gửi for
 | | `Admin_ChuaDangNhap_KhongMoDuocTrangTaoThanhVien` | Khách bị chuyển sang đăng nhập / từ chối truy cập |
 | | `Admin_TaiKhoanMember_KhongMoDuocTrangQuanLyThanhVien` | Tài khoản Member không vào được trang quản trị |
 | **Quản trị sản phẩm** (`AdminQuanLySanPhamTests`) | `SanPham_KhachChuaDangNhap_BiChanTruyCap` | Khách bị chặn khi mở trang sản phẩm |
-| | `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong` | Tạo → tìm → sửa tên/giá/tồn kho → xóa mềm |
+| | `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong` | Tạo (tồn kho 8) → tìm → sửa tên/giá (tồn kho chỉ đọc, không đổi) → xóa mềm |
 | | `Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm` | Tên trống và giá âm bị HTML validation chặn |
 
 > **Phân loại:** 6 ca Positive và 14 ca Negative; sơ đồ và bảng đối chiếu từng ca xem [mục 7](#7-luồng-xử-lý-workflow-của-website).
 
-> **Lưu ý dữ liệu:** các ca đăng ký tập thử và thêm thành viên **tạo bản ghi thật** trên website (tên có tiền tố `Kiểm thử` / `TV kiểm thử`) và không tự xóa; ca sản phẩm tự đưa dữ liệu thử vào thùng rác. Hãy dọn các bản ghi thử định kỳ.
+> **Lưu ý dữ liệu:** các ca đều tạo bản ghi thử có tên tiền tố `Kiểm thử` / `TV kiểm thử` / `SP kiểm thử`. Ca thêm thành viên và ca sản phẩm **tự đưa bản ghi thử vào thùng rác** sau khi kiểm tra (kể cả khi assert lỗi). Riêng ca đăng ký tập thử tạo một bản đăng ký thật trên website và **không tự xóa**; hãy dọn định kỳ.
 
 ## 7. Luồng xử lý (Workflow) của website
 
@@ -407,7 +433,7 @@ Quy ước màu trong sơ đồ: 🟩 xanh lá = Positive, 🟥 đỏ = Negative
 |---|---|---|---|
 | `/account/login` | Xem được form | – | – |
 | `/dang-ky` | Xem và gửi được form | – | – |
-| `/portal` | – | Vào được (đích sau đăng nhập) | – |
+| `/portal` (và `/dong-y-chinh-sach`) | – | Vào được (đích sau đăng nhập; có thể qua bước đồng ý chính sách) | – |
 | `/admin` | – | Bị chặn | Vào được (đích sau đăng nhập) |
 | `/admin/members/create`, `/admin/products` | Bị chuyển sang `/account/login` hoặc `/account/access-denied` | Bị chuyển sang `/account/access-denied` hoặc `/account/login` | Vào được |
 
@@ -438,7 +464,7 @@ flowchart TD
     V2 -- "Thiếu email hoặc mật khẩu" --> X2["NEGATIVE: ở lại /account/login,<br/>báo Vui lòng nhập email hoặc mật khẩu<br/>Ca DN05, DN06"]
     V2 -- "Sai mật khẩu hoặc email không tồn tại" --> X3["NEGATIVE: ở lại /account/login,<br/>báo Email hoặc mật khẩu không đúng.<br/>Ca DN03, DN04"]
     V2 -- "Đúng, vai trò Admin" --> P1["POSITIVE: chuyển vào /admin,<br/>form đăng nhập biến mất<br/>Ca DN01"]
-    V2 -- "Đúng, vai trò Member" --> P2["POSITIVE: chuyển vào /portal,<br/>form đăng nhập biến mất<br/>Ca DN02"]
+    V2 -- "Đúng, vai trò Member" --> P2["POSITIVE: chuyển vào /portal<br/>hoặc /dong-y-chinh-sach,<br/>form đăng nhập biến mất<br/>Ca DN02"]
     classDef pos fill:#d4edda,stroke:#28a745,color:#000
     classDef neg fill:#f8d7da,stroke:#dc3545,color:#000
     class P1,P2 pos
@@ -448,7 +474,7 @@ flowchart TD
 | Nhánh | Tình huống | Kết quả website | Ca kiểm thử |
 |---|---|---|---|
 | Positive | Admin nhập đúng email, mật khẩu | Vào `/admin` | `DN01_Admin_DungThongTin` |
-| Positive | Member nhập đúng email, mật khẩu | Vào `/portal` | `DN02_ThanhVien_DungThongTin` |
+| Positive | Member nhập đúng email, mật khẩu | Vào `/portal` (hoặc bước đồng ý chính sách `/dong-y-chinh-sach`) | `DN02_ThanhVien_DungThongTin` |
 | Positive | Bật rồi tắt "Ghi nhớ đăng nhập" | Checkbox phản ánh đúng trạng thái | `GhiNhoDangNhap_HienThiTrangThaiHopLe` |
 | Negative | Sai mật khẩu | Ở lại trang đăng nhập, báo "Email hoặc mật khẩu không đúng." | `DN03_SaiMatKhau` |
 | Negative | Email không tồn tại | Cùng thông báo như trên (không tiết lộ email có tồn tại hay không) | `DN04_EmailKhongTonTai` |
@@ -458,7 +484,7 @@ flowchart TD
 
 ### 7.3. Workflow Đăng ký tập thử (`/dang-ky`)
 
-Form gồm: Họ tên (`FullName`), Số điện thoại (`Phone`), Email, Ngày sinh (`DateOfBirth`), Giới tính, hai điều khoản bắt buộc và CAPTCHA phép tính (`+` hoặc `-`). Khi ngày sinh cho thấy người đăng ký dưới 18 tuổi, form hiện thêm *Người giám hộ* (`GuardianName`, `GuardianPhone`). Bộ test chờ tối thiểu khoảng 1,1 giây sau khi mở trang rồi mới gửi, vì website có cơ chế từ chối form gửi quá nhanh.
+Form gồm: Họ tên (`FullName`), Số điện thoại (`Phone`), Email (tùy chọn), Ngày sinh (`DateOfBirth`), Giới tính, hai điều khoản bắt buộc và CAPTCHA phép tính (`+` hoặc `-`). Khi ngày sinh cho thấy người đăng ký dưới 18 tuổi, form hiện thêm *Người giám hộ* (`GuardianName`, `GuardianPhone`). Bộ test chờ tối thiểu khoảng 1,1 giây sau khi mở trang rồi mới gửi, vì website có cơ chế từ chối form gửi quá nhanh.
 
 ```mermaid
 flowchart TD
@@ -479,14 +505,14 @@ flowchart TD
 
 | Nhánh | Tình huống | Kết quả website | Ca kiểm thử (`DangKyTapThu_…`) |
 |---|---|---|---|
-| Positive | Mọi trường hợp lệ, CAPTCHA đúng | Chuyển tới `/dang-ky/cam-on` | `ThongTinHopLe_ChuyenDenTrangCamOn` |
+| Positive | Mọi trường hợp lệ (email để trống), CAPTCHA đúng | Chuyển tới `/dang-ky/cam-on` | `ThongTinHopLe_ChuyenDenTrangCamOn` |
 | Negative | Thiếu họ tên | Báo lỗi bắt buộc nhập họ tên | `ThieuHoTen_BaoLoiBatBuoc` |
 | Negative | Số điện thoại `12345` | Báo sai định dạng số điện thoại Việt Nam | `SoDienThoaiSaiDinhDang_BaoLoi` |
 | Negative | Ngày sinh cách hôm nay 4 năm | Server từ chối, yêu cầu từ 5 tuổi trở lên | `NguoiDuoiNamTuoi_BiTuChoi` |
 | Negative | Email `email-sai` | Trình duyệt chặn | `EmailSaiDinhDang_BaoLoi` |
 | Negative | CAPTCHA đúng kiểu số nhưng sai kết quả (đáp án đúng + 1) | Server giữ form, báo phép tính không đúng | `CaptchaSai_BaoLoiMayChu` |
 
-> **Lỗi đang ghi nhận ở nhánh Positive:** lượt chạy gần nhất (xem [mục 5](#5-ảnh-minh-họa)) cho thấy website trả trang "Rất tiếc, đã có lỗi xảy ra" thay vì chuyển tới `/dang-ky/cam-on`. Ca test đúng, lỗi nằm ở phía website.
+> **Ghi chú về email:** email là trường tùy chọn; ca Positive để trống email để không phụ thuộc dịch vụ gửi thư của website. Ca này đạt trong lượt chạy 15/12/2026.
 
 ### 7.4. Workflow Quản trị thành viên (`/admin/members`)
 
@@ -496,7 +522,7 @@ flowchart TD
     C --> F["Nhập họ tên, chọn nhóm Boxing,<br/>nhập vai trò, chọn giới tính, bấm Lưu"]
     F --> OK["Website báo Đã thêm thành viên"]
     OK --> Q["Tìm /admin/members?keyword=họ tên"]
-    Q --> P1["POSITIVE: tên thành viên mới có trong bảng<br/>Ca Admin_ThemThanhVienHopLe"]
+    Q --> P1["POSITIVE: tên thành viên mới có trong bảng<br/>Ca Admin_ThemThanhVienHopLe<br/>Sau đó ca tự đưa thành viên thử vào thùng rác"]
     G["Khách chưa đăng nhập<br/>mở /admin/members/create"] --> X1["NEGATIVE: chuyển /account/login hoặc /account/access-denied,<br/>không thấy form<br/>Ca ChuaDangNhap"]
     M["Đăng nhập Member<br/>mở /admin/members/create"] --> X2["NEGATIVE: chuyển /account/access-denied hoặc /account/login,<br/>không thấy form<br/>Ca TaiKhoanMember"]
     classDef pos fill:#d4edda,stroke:#28a745,color:#000
@@ -507,7 +533,7 @@ flowchart TD
 
 | Nhánh | Tình huống | Kết quả website | Ca kiểm thử |
 |---|---|---|---|
-| Positive | Admin tạo thành viên hợp lệ rồi tìm theo tên | Báo "Đã thêm thành viên", thành viên có trong danh sách | `Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach` |
+| Positive | Admin tạo thành viên hợp lệ rồi tìm theo tên | Báo "Đã thêm thành viên", thành viên có trong danh sách; ca tự đưa bản ghi thử vào thùng rác | `Admin_ThemThanhVienHopLe_ThanhVienHienTrongDanhSach` |
 | Negative | Khách mở thẳng trang tạo | Bị chuyển sang đăng nhập hoặc từ chối truy cập | `Admin_ChuaDangNhap_KhongMoDuocTrangTaoThanhVien` |
 | Negative | Tài khoản Member mở trang tạo | Bị từ chối truy cập | `Admin_TaiKhoanMember_KhongMoDuocTrangQuanLyThanhVien` |
 
@@ -523,7 +549,7 @@ flowchart TD
     V -- "Tên trống, giá âm" --> X1["NEGATIVE: HTML validation chặn,<br/>ở lại /admin/products/create<br/>Ca DuLieuBatHopLe"]
     V -- "Hợp lệ" --> C["Gửi form: báo Đã thêm sản phẩm"]
     C --> S["Tìm theo tên, mở /admin/products/edit/id"]
-    S --> U["Sửa tên, giá 150000, tồn kho 12:<br/>báo Đã cập nhật sản phẩm"]
+    S --> U["Sửa tên và giá 150000 (tồn kho chỉ đọc, giữ nguyên 8):<br/>báo Đã cập nhật sản phẩm"]
     U --> D["Bấm xóa, đồng ý hộp thoại xác nhận:<br/>báo Đã chuyển sản phẩm vào thùng rác"]
     D --> P1["POSITIVE: tìm lại tên sản phẩm không còn dòng nào<br/>Ca TaoSuaVaXoaMem_ThanhCong"]
     G["Khách chưa đăng nhập<br/>mở /admin/products"] --> X2["NEGATIVE: chuyển /account/login hoặc /account/access-denied,<br/>không thấy form quản trị<br/>Ca KhachChuaDangNhap"]
@@ -535,7 +561,7 @@ flowchart TD
 
 | Nhánh | Tình huống | Kết quả website | Ca kiểm thử |
 |---|---|---|---|
-| Positive | Tạo, tìm, sửa tên/giá/tồn kho, xóa mềm | Mỗi bước có thông báo thành công; sản phẩm sau cùng không còn trong danh sách | `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong` |
+| Positive | Tạo (tồn kho 8), tìm, sửa tên/giá (tồn kho chỉ đọc, phải giữ nguyên), xóa mềm | Mỗi bước có thông báo thành công; sản phẩm sau cùng không còn trong danh sách | `Admin_SanPham_TaoSuaVaXoaMem_ThanhCong` |
 | Negative | Tên trống và giá `-1` | Form bị chặn, không gửi lên server | `Admin_SanPham_DuLieuBatHopLe_BiChanTaiForm` |
 | Negative | Khách mở thẳng danh sách sản phẩm | Bị chặn truy cập | `SanPham_KhachChuaDangNhap_BiChanTruyCap` |
 
@@ -562,7 +588,7 @@ flowchart TD
     E --> F{"Còn ca nào?"}
     F -- "Còn" --> C
     F -- "Hết" --> G["TestRunSetup.OneTimeTearDown<br/>ReportGenerator.Generate"]
-    G --> H["Xuất HTML, Excel, PDF theo nhóm tính năng<br/>và LatestTestRun.log"]
+    G --> H["Xuất HTML, Excel, PDF theo nhóm tính năng<br/>và log TestRun của lượt chạy"]
 ```
 
 ## 8. Kiến trúc framework
@@ -578,13 +604,17 @@ flowchart LR
     K --> R[ReportGenerator]
     R --> H[HTML + Excel]
     H --> D[PdfReportGenerator<br/>Chrome headless]
-    R --> L[LatestTestRun.log]
+    R --> L[log TestRun của lượt chạy]
 ```
 
 - **Page Object:** mỗi trang là một lớp kế thừa `BasePage` (chờ tường minh bằng `WebDriverWait`, `ImplicitWait = 0`).
 - **BaseTest:** `[SetUp]` đọc cấu hình và mở trình duyệt; `[TearDown]` chụp ảnh, đóng trình duyệt và ghi kết quả vào tracker.
 - **Metadata:** `[TestMetadata(Feature, Steps, Expected)]` gắn trên từng test, được dùng làm nội dung cho báo cáo.
 - **Báo cáo:** `TestRunSetup` (`[SetUpFixture]`) gọi `ReportGenerator.Generate()` sau khi toàn bộ test kết thúc; mỗi bước xuất (HTML, Excel, PDF) có `try/catch` riêng nên một bước lỗi không làm hỏng các bước còn lại hay kết quả test.
+- **Mã lượt chạy:** `TestExecutionTracker` cấp một mã (`yyyyMMdd_HHmmss_fff_xxxxxx`) cho mỗi lượt; báo cáo, log và thư mục ảnh đều gắn mã này nên các lượt không ghi đè nhau.
+- **Chạy tuần tự:** cả 4 lớp test đánh dấu `[NonParallelizable]` nên các ca chạy lần lượt; `LevelOfParallelism(4)` trong `AssemblyInfo.cs` là cấu hình từ bài trước và không có hiệu lực với các lớp này.
+- **Dọn dữ liệu:** ca thêm thành viên và ca sản phẩm dọn bản ghi thử trong khối `finally`, nên vẫn dọn khi assert lỗi.
+- **Mã không dùng:** `Data/`, `DriverFactory`, `TestDataLoader`, `InventoryPage`, `CartPage`, `CheckoutPage`, `Products` còn lại từ bài SauceDemo; 20 ca CLB Vũ Hổ không gọi tới chúng (`BaseTest` tự tạo trình duyệt).
 - **Data-driven:** các ca đăng nhập đọc từ `TestData/auth_test_cases.json`; giá trị dạng `${TEN_BIEN}` được thay bằng biến môi trường/runsettings tương ứng, nên không lưu mật khẩu trong dữ liệu test.
 
 ## 9. Cấu hình
@@ -605,19 +635,21 @@ Thứ tự ưu tiên: **biến môi trường** → **file `.runsettings`** (tì
 
 ## 10. Báo cáo đầu ra
 
-Sau mỗi lượt chạy, thư mục `VuHo.Framework/TestResults/CLB_VuHo/` được tạo/ghi đè với:
+Mỗi lượt chạy sinh một bộ tệp mới trong `SauceDemo.Framework/TestResults/CLB_VuHo/`, gắn **mã lượt** (`<mã lượt>` dạng `20261215_074329_414_447a93`) nên không ghi đè lượt trước:
 
 | Tệp | Nội dung |
 |---|---|
-| `BaoCao_DangKy_DangNhap.{html,xlsx,pdf}` | Nhóm Đăng ký tập thử + Đăng nhập (14 ca) |
-| `BaoCao_Quan_tri_san_pham.{html,xlsx,pdf}` | Nhóm Quản trị sản phẩm (3 ca) |
-| `BaoCao_Quan_tri_thanh_vien.{html,xlsx,pdf}` | Nhóm Quản trị thành viên (1 ca) |
-| `BaoCao_Phan_quyen_quan_tri.{html,xlsx,pdf}` | Nhóm Phân quyền quản trị (2 ca) |
-| `Images/` | Ảnh chụp cuối mỗi ca, đặt tên `PASSED_…png` hoặc `FAILED_…png` |
-| `LatestTestRun.log` | Nhật ký văn bản của lượt chạy mới nhất |
+| `BaoCao_TongHop_<mã lượt>.{html,xlsx,pdf}` | Tổng hợp toàn bộ 20 ca |
+| `BaoCao_DangKy_DangNhap_<mã lượt>.{html,xlsx,pdf}` | Nhóm Đăng ký tập thử + Đăng nhập (14 ca) |
+| `BaoCao_Quan_tri_san_pham_<mã lượt>.{html,xlsx,pdf}` | Nhóm Quản trị sản phẩm (3 ca) |
+| `BaoCao_Quan_tri_thanh_vien_<mã lượt>.{html,xlsx,pdf}` | Nhóm Quản trị thành viên (1 ca) |
+| `BaoCao_Phan_quyen_quan_tri_<mã lượt>.{html,xlsx,pdf}` | Nhóm Phân quyền quản trị (2 ca) |
+| `Images/<mã lượt>/` | Ảnh chụp cuối mỗi ca, đặt tên `PASSED_…png` hoặc `FAILED_…png` |
+| `TestRun_<mã lượt>.log` | Nhật ký văn bản của lượt chạy |
 
 - Báo cáo HTML có bộ lọc Tất cả / Đạt / Lỗi và bấm vào ảnh nhỏ để phóng to; Excel gồm 2 sheet `Overview` và `ExecutionDetails` (có liên kết mở ảnh).
-- Thư mục `Images/` **không tự dọn** giữa các lượt chạy; xóa thủ công nếu muốn giảm dung lượng.
+- Các thư mục `Images/` và các báo cáo cũ **không tự dọn**; xóa thủ công nếu muốn giảm dung lượng.
+- `TestResults/` nằm trong `.gitignore` nên không lên GitHub; báo cáo mẫu và ảnh minh họa được lưu riêng ở `docs/` (xem [mục 5](#5-ảnh-minh-họa)).
 
 ## 11. Xử lý sự cố
 
@@ -633,10 +665,66 @@ Sau mỗi lượt chạy, thư mục `VuHo.Framework/TestResults/CLB_VuHo/` đư
 | Tab Actions không có workflow CI / huy hiệu CI trống hoặc vỡ | Workflow chưa ở `.github/workflows/` ở gốc kho; chưa push; chưa merge vào `main`; hoặc kho Private | Làm theo 4 điểm kiểm tra ở [mục 4.6](#46-chạy-tự-động-trên-ci-github-actions) |
 | `dotnet` / `git` báo "không nhận ra lệnh" | Chưa cài hoặc chưa mở lại PowerShell sau khi cài | Cài theo [mục 4.0](#40-dành-cho-người-mới-bắt-đầu-đọc-phần-này-trước), đóng rồi mở lại PowerShell |
 | Chrome đang chạy bỗng bị đóng hoặc ca lỗi bất thường | Bạn bấm chuột/gõ phím vào cửa sổ Chrome do robot điều khiển | Để yên cho tới khi chạy xong, hoặc dùng chế độ headless |
-| `DangKyTapThu_ThongTinHopLe_…` thất bại với "Rất tiếc, đã có lỗi xảy ra" | Máy chủ của website trả lỗi khi xử lý đăng ký hợp lệ | Xem mã tham chiếu trong báo cáo/ảnh `FAILED_…png` và báo cho bên vận hành website |
+| `DangKyTapThu_ThongTinHopLe_…` thất bại với "Rất tiếc, đã có lỗi xảy ra" | Máy chủ của website trả lỗi khi xử lý đăng ký (từng gặp ở lượt chạy 08/12/2026) | Xem mã tham chiếu trong báo cáo/ảnh `FAILED_…png`, thử lại sau và báo cho bên vận hành website nếu còn lỗi |
+| Ảnh trong README không hiện | Ảnh nằm trong `TestResults/` (bị `.gitignore` chặn) hoặc sai đường dẫn | Dùng ảnh trong `docs/images/` đã được commit |
+| Báo cáo không nằm trong `TestResults/CLB_VuHo/` mà nằm trong `bin/...` | Mã không tìm thấy file `VuHo.Framework.csproj` khi đi ngược từ thư mục chạy | Giữ nguyên tên `VuHo.Framework.csproj` (hoặc sửa `FindProjectDirectory` trong `ReportGenerator.cs`) |
+| CI chạy nhưng Chrome không mở được | Biến headless đặt sai tên (ví dụ `HEADLESS`) nên mã bỏ qua | Đặt đúng `CLB_HEADLESS: 'true'` trong `tests.yml` |
 
-## 12. Thông tin dự án
+## 12. Ứng dụng AI trong quy trình kiểm thử
+
+AI được dùng như **trợ lý** ở các công đoạn phân tích, thiết kế và rà soát. Việc **thực thi** kiểm thử và **sinh tệp báo cáo** do chương trình xác định (Selenium, NUnit, `ReportGenerator`) đảm nhiệm. Người thực hiện chịu trách nhiệm kiểm tra, chỉnh sửa, build và chạy lại mọi đề xuất của AI trước khi đưa vào bộ test.
+
+### 12.1. Bảng chọn lọc AI
+
+Chú giải: ✅ có sử dụng AI hỗ trợ · ⚙️ tự động hóa bằng chương trình, **không phải AI** · ⛔ ngoài phạm vi môn học.
+
+| Chọn | Công đoạn kiểm thử | AI được dùng để hỗ trợ | Dữ liệu đầu vào | Kết quả / minh chứng |
+|:---:|---|---|---|---|
+| ✅ Có | **Phân tích yêu cầu và source website** | Đọc source, xác định luồng nghiệp vụ, điều kiện đầu vào, quyền truy cập và kết quả mong đợi; gợi ý phạm vi kiểm thử. | Source website và yêu cầu bài tập | Bảng chức năng, điều kiện kiểm thử và luồng Positive/Negative đã đối chiếu với source ([mục 7](#7-luồng-xử-lý-workflow-của-website)). |
+| ✅ Có | **Thiết kế kịch bản kiểm thử** | Đề xuất test case cho đăng nhập, đăng ký, phân quyền, thêm thành viên và CRUD sản phẩm; bổ sung dữ liệu hợp lệ, dữ liệu biên và dữ liệu sai. | Yêu cầu, source, biểu mẫu và quy tắc nghiệp vụ | Danh sách kịch bản có bước thực hiện và kết quả mong đợi; người làm kiểm tra lại trước khi đưa vào bộ test ([mục 6](#6-danh-mục-ca-kiểm-thử)). |
+| ✅ Có | **Rà soát logic test và phân tích lỗi** | Đọc code test, lỗi build, kết quả Pass/Fail và log; tìm nguyên nhân có thể xảy ra, đề xuất chỉnh sửa kịch bản hoặc selector. | Mã test, ảnh lỗi, `TestRun_<mã lượt>.log` và kết quả chạy NUnit | Giải thích nguyên nhân và đề xuất sửa; xác nhận cuối cùng bằng build hoặc chạy lại test. |
+| ✅ Có | **Hỗ trợ viết và rà soát mã kiểm thử** | Gợi ý Page Object, assertion, cách chờ phần tử và dọn dữ liệu kiểm thử; rà tính nhất quán giữa bước test và hành vi website. | Test case đã duyệt và cấu trúc project | Mã Selenium/NUnit do người làm xem lại, build và chạy xác nhận. |
+| ⚙️ Không phải AI | **Thực thi kiểm thử tự động** | Selenium WebDriver/NUnit chạy các bước đã viết theo quy tắc xác định. | Bộ test và cấu hình chạy | Kết quả thực thi Pass/Fail/Skipped; đây là tự động hóa, không phải AI tự suy luận. |
+| ⚙️ Không phải AI | **Chụp ảnh, ghi log và xuất báo cáo** | Chương trình tạo ảnh, log, HTML, Excel và PDF bằng mã cố định. AI có thể hỗ trợ đọc/diễn giải các tệp sau khi sinh, nhưng không tạo chúng trong lúc chạy. | Kết quả test | Các tệp báo cáo theo lượt chạy ([mục 10](#10-báo-cáo-đầu-ra)); bản thân việc sinh tệp không phải chức năng AI. |
+| ⛔ Ngoài phạm vi | **Trợ lý Gemini trong website Vũ Hổ** | AI tư vấn khách/hội viên và hỗ trợ Admin/Staff thuộc chức năng của sản phẩm web. | Cấu hình Gemini và dữ liệu website | Không dùng làm minh chứng tích hợp AI trong bộ kiểm thử vì thuộc phần phát triển website của môn .NET. |
+
+### 12.2. Vai trò trong vòng đời kiểm thử
+
+```mermaid
+flowchart TD
+    A["Source website và yêu cầu bài tập"] --> B["AI: phân tích luồng, điều kiện, quyền truy cập"]
+    B --> C["AI: đề xuất test case Positive, Negative, dữ liệu biên"]
+    C --> D["Người làm: duyệt và chỉnh sửa test case"]
+    D --> E["AI: gợi ý Page Object, assertion, cách chờ, dọn dữ liệu"]
+    E --> F["Người làm: xem lại mã, build"]
+    F --> G["Selenium và NUnit: thực thi, kết quả Pass, Fail, Skipped"]
+    G --> H["Chương trình: ảnh, log, HTML, Excel, PDF"]
+    H --> I["AI: đọc log và ảnh lỗi, đề xuất nguyên nhân"]
+    I --> J["Người làm: sửa mã hoặc kịch bản"]
+    J --> G
+    classDef ai fill:#e8f0fe,stroke:#4285f4,color:#000
+    classDef human fill:#fff3cd,stroke:#e0a800,color:#000
+    classDef prog fill:#e2e3e5,stroke:#6c757d,color:#000
+    class B,C,E,I ai
+    class D,F,J human
+    class G,H prog
+```
+
+Màu **xanh dương** là bước có AI hỗ trợ, màu **vàng** là bước người làm quyết định và xác nhận, màu **xám** là bước chương trình tự chạy.
+
+### 12.3. Phân định trách nhiệm
+
+| Bên | Làm gì | Không làm gì |
+|---|---|---|
+| **AI** | Phân tích source, đề xuất kịch bản, gợi ý mã, đọc log và đề xuất nguyên nhân lỗi | Không tự chạy test, không tự sinh báo cáo, không quyết định kết quả Pass/Fail |
+| **Người thực hiện** | Duyệt đề xuất, chỉnh sửa mã, build, chạy lại, xác nhận cuối cùng | Không dùng đề xuất của AI khi chưa kiểm chứng bằng build hoặc chạy lại |
+| **Chương trình** (Selenium, NUnit, `ReportGenerator` và các helper) | Thực thi test, chụp ảnh, ghi log, xuất HTML/Excel/PDF theo mã cố định | Không suy luận, không tự thay đổi kịch bản |
+
+> AI được dùng như trợ lý trong vòng đời kiểm thử để phân tích source, thiết kế kịch bản, rà logic và hỗ trợ tìm nguyên nhân lỗi. Người làm chịu trách nhiệm kiểm tra đề xuất, chỉnh sửa mã, build và chạy kiểm thử. Selenium/NUnit thực thi test; `ReportGenerator` và các helper ghi log, chụp ảnh, xuất báo cáo theo chương trình.
+
+## 13. Thông tin dự án
 
 - **Môn học:** SOF3091 – Kiểm thử nâng cao cùng AI (FPT Polytechnic), bài Assignment.
 - **Người thực hiện:** TB01981 – Nguyển Quý Kiên.
 - **Đối tượng kiểm thử:** <https://vuho123.onrender.com/>.
+- **Sử dụng AI:** xem bảng chọn lọc ở [mục 12](#12-ứng-dụng-ai-trong-quy-trình-kiểm-thử).
